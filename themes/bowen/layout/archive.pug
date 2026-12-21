@@ -4,21 +4,36 @@ block content
   - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
   - var archiveQuery = page.posts || site.posts.sort('date', -1)
   - var items = archiveQuery.toArray ? archiveQuery.toArray() : archiveQuery
+  - var yearGroups = []
+  - var yearMap = {}
+  - items.forEach(function (post) {
+  -   var y = date(post.date, 'YYYY');
+  -   if (!yearMap[y]) { yearMap[y] = { year: y, posts: [] }; yearGroups.push(yearMap[y]); }
+  -   yearMap[y].posts.push(post);
+  - })
   article.content-page.archive-page
     .content-header
-      p.eyebrow= en ? 'BOWEN / ARCHIVE' : 'BOWEN / 归档'
+      .section-index-line
+        span.section-num= page.category ? 'CAT' : page.tag ? 'TAG' : 'ARC'
+        span.section-label= page.category ? (en ? 'CATEGORY' : '分类归档') : page.tag ? (en ? 'TAG' : '标签归档') : (en ? 'ARCHIVE INDEX' : '笔记归档')
       h1= page.category ? page.category : page.tag ? `#${page.tag}` : (en ? 'Field notes' : '科研笔记')
-      p.page-intro= page.category || page.tag ? (en ? 'Notes filed under this topic.' : '该主题下的笔记。') : (en ? 'Working notes on models, materials, and the practice of computation.' : '关于模型、材料与计算实践的工作记录。')
-    .archive-list
-      each post in items
-        - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
-        a.archive-row(href=url_for(post.path))
-          time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
-          .archive-main
-            span.archive-title= post.title
-            if cat
-              span.note-cat= cat
-          span.archive-arrow(aria-hidden='true') ↗
+      p.page-intro= page.category || page.tag ? (en ? `${items.length} notes filed under this topic.` : `该主题下共收录 ${items.length} 篇笔记。`) : (en ? `${items.length} working notes on models, materials, and reproducible computation.` : `共 ${items.length} 篇关于模型、材料与可复现计算的工作记录。`)
+    .year-ledger-wrap
+      each group in yearGroups
+        section.year-ledger-group(aria-label=group.year)
+          .year-ledger-head
+            h2.ledger-year= group.year
+            span.ledger-count= en ? `${group.posts.length} ${group.posts.length === 1 ? 'note' : 'notes'}` : `${group.posts.length} 篇`
+          .archive-ledger
+            each post in group.posts
+              - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
+              a.archive-row(href=url_for(post.path))
+                time(datetime=date_xml(post.date))= date(post.date, 'MM.DD')
+                .archive-main
+                  span.archive-title= post.title
+                  if cat
+                    span.note-cat= cat
+                span.archive-arrow(aria-hidden='true') ↗
     if page.total && page.total > 1
       nav.archive-pagination(aria-label=en ? 'Archive pages' : '归档分页')
         if page.prev_link

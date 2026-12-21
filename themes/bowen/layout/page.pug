@@ -2,11 +2,16 @@ extends _layout.pug
 
 block content
   - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
+  - var cleanPath = String(page.path || '').replace(/^en\//, '').replace(/index\.html$/, '')
+  - var eyebrowMap = { 'research/': en ? 'RESEARCH ARCHITECTURE' : '研究方向', 'projects/': en ? 'OPEN TOOLCHAINS' : '项目模块', 'publications/': en ? 'BIBLIOGRAPHY' : '学术发表', 'about/': en ? 'SCHOLAR DOSSIER' : '研究者档案', 'cv/': en ? 'CURRICULUM VITAE' : '学术履历', 'categories/': en ? 'TAXONOMY' : '分类索引', 'tags/': en ? 'KEYWORDS' : '标签索引', 'link/': en ? 'LINKS' : '友情链接' }
+  - var eyebrow = eyebrowMap[cleanPath] || (en ? 'PAGE' : '页面')
   article.content-page
     .content-header
-      p.eyebrow= en ? 'BOWEN / PAGE' : 'BOWEN / 页面'
+      .section-index-line
+        span.section-num DOC
+        span.section-label= eyebrow
       h1= page.title
-      if page.date
+      if page.show_date && page.date
         .post-meta
           span.meta-item
             time(datetime=date_xml(page.date))= date(page.date, 'YYYY.MM.DD')

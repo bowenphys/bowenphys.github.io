@@ -9,31 +9,59 @@ block content
   - var readMinutes = Math.max(1, Math.ceil(totalWords / 300))
   - var tocHtml = toc(page.content || '', { list_number: false, max_depth: 3 })
   - var hasToc = !!(tocHtml && tocHtml.trim().length > 0)
-  .post-shell(class=hasToc ? 'has-toc' : '')
+  - var primaryCat = page.categories && page.categories.data && page.categories.data.length ? page.categories.data[0] : null
+  - var updatedDiff = page.updated && page.date ? Math.abs(page.updated.valueOf() - page.date.valueOf()) : 0
+  - var showUpdated = updatedDiff > 86400000
+  .post-shell(class=hasToc ? 'has-toc' : '' data-post-page='true')
     article.content-page.post-page
-      .content-header
-        p.eyebrow= en ? 'FIELD NOTE' : '科研笔记'
+      .content-header.post-header
+        nav.post-breadcrumb(aria-label=en ? 'Breadcrumb' : '路径导航')
+          a(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Field Notes' : '科研笔记'
+          if primaryCat
+            span.bc-sep /
+            a(href=url_for(primaryCat.path))= primaryCat.name
         h1= page.title
         .post-meta
           span.meta-item
             time(datetime=date_xml(page.date))= date(page.date, 'YYYY.MM.DD')
-          if page.categories && page.categories.data && page.categories.data.length
+          if showUpdated
             span.meta-sep ·
-            span.meta-item.meta-cat= page.categories.data.map(function (category) { return category.name; }).join(' / ')
+            span.meta-item= en ? `Updated ${date(page.updated, 'YYYY.MM.DD')}` : `更新于 ${date(page.updated, 'YYYY.MM.DD')}`
           if totalWords > 0
             span.meta-sep ·
             span.meta-item= en ? `${totalWords} words` : `约 ${totalWords} 字`
             span.meta-sep ·
-            span.meta-item= en ? `${readMinutes} min read` : `阅读约 ${readMinutes} 分钟`
+            span.meta-item= en ? `${readMinutes} min read` : `${readMinutes} 分钟`
+      if hasToc
+        details.post-toc-mobile
+          summary
+            span= en ? 'Table of contents' : '本文目录'
+            span.toc-summary-icon(aria-hidden='true') +
+          nav.post-toc-nav
+            != tocHtml
       .prose
         != page.content
       if page.tags && page.tags.data && page.tags.data.length
         .tag-row
           each tag in page.tags.data
             a.tag(href=url_for(tag.path)) ##{tag.name}
+      if page.prev || page.next
+        nav.post-nav(aria-label=en ? 'Adjacent notes' : '上下篇笔记')
+          if page.prev
+            a.post-nav-card.is-prev(href=url_for(page.prev.path))
+              span.post-nav-label= en ? '← PREVIOUS NOTE' : '← 上一篇'
+              span.post-nav-title= page.prev.title
+          else
+            .post-nav-spacer
+          if page.next
+            a.post-nav-card.is-next(href=url_for(page.next.path))
+              span.post-nav-label= en ? 'NEXT NOTE →' : '下一篇 →'
+              span.post-nav-title= page.next.title
     if hasToc
       aside.post-toc(aria-label=en ? 'Table of contents' : '本文目录')
         .post-toc-inner
-          p.post-toc-title= en ? 'ON THIS PAGE' : '本文目录'
+          .post-toc-head
+            p.post-toc-title= en ? 'ON THIS PAGE' : '本文目录'
+            span.post-toc-progress#toc-progress 0%
           nav.post-toc-nav
             != tocHtml

@@ -2,54 +2,135 @@
 - var directions = profile.directions || []
 - var postQuery = page.posts || site.posts.sort('date', -1)
 - var posts = postQuery.toArray ? postQuery.toArray().slice(0, 5) : postQuery
+- var totalPosts = site.posts ? (site.posts.length || (site.posts.toArray ? site.posts.toArray().length : 0)) : posts.length
+- var totalPubs = Array.isArray(site.data.publications) ? site.data.publications.length : 0
 - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
 - var tagMap = { quantum: ['VQE', 'QAOA', 'Quantum Chemistry'], 'first-principles': ['DFT+DMFT', 'VASP', 'Topological Magnets'], micromagnetics: ['LLB Dynamics', 'Skyrmions', 'mumax3'], wannier: ['Wannier90', 'SHG', 'Berry Curvature'] }
-section.home-intro
-  .home-copy
-    p.eyebrow
-      span.status-dot(aria-hidden='true')
-      = en ? 'BOWEN · CONDENSED MATTER THEORY' : 'BOWEN · 凝聚态物理理论'
-    h1
-      span.home-name Bowen
-      span.home-statement
+- var shortSector = { quantum: en ? 'Quantum' : '量子计算', 'first-principles': en ? 'DFT / Mag' : '第一性原理', micromagnetics: en ? 'Skyrmions' : '微磁学', wannier: en ? 'Wannier' : 'Wannier' }
+section.home-hero
+  .hero-ledger
+    span.ledger-left= en ? 'MONOGRAPH · CONDENSED MATTER THEORY & COMPUTATION' : 'MONOGRAPH · 凝聚态物理理论与计算'
+    span.ledger-right= en ? 'NINGBO · HEFEI  /  EIT × USTC' : '宁波 · 合肥  /  EIT × USTC'
+  .hero-grid
+    .hero-copy
+      .hero-identity(data-reveal style='--delay: 0ms')
+        span.status-dot(aria-hidden='true')
+        span.identity-name Bowen
+        span.identity-sep /
+        span.identity-role= en ? 'Condensed Matter Theory & Computation' : '凝聚态物理理论与计算'
+      h1.hero-title(data-reveal style='--delay: 60ms')
         if en
           | Understanding matter
           br
-          | through models &amp; computation.
+          | through 
+          em models &amp; computation.
         else
-          | 理解物质，
+          | 从微观哈密顿量，
           br
-          | 从微观出发。
-    p.lede= en ? profile.role_en : profile.role_zh
-    p.institution= en ? profile.institution_en : profile.institution_zh
-    .home-actions
-      a.button.button-primary(href=url_for(en ? '/en/research/' : '/research/'))
-        = en ? 'Explore research' : '进入研究方向'
-        span(aria-hidden='true') →
-      a.button.button-secondary(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Recent notes' : '近期笔记'
-      a.text-link(href=url_for(en ? '/en/publications/' : '/publications/'))= en ? 'Publications ↗' : '论文列表 ↗'
-  .home-figure.hero-instrument(aria-label=en ? 'Interactive skyrmion and spin-wave vector field' : '交互式 Skyrmion 与自旋波矢量场示意图')
-    .instrument-bar
-      span.instrument-title FIG. 01 · SKYRMION / SPIN WAVE
-      span.instrument-badge= en ? 'INTERACTIVE' : '可交互'
-    .canvas-stage
-      canvas#skyrmion-canvas(aria-hidden='true')
-    .instrument-footer
-      p.figure-caption= en ? 'Move pointer to shift the topological core · respects reduced motion.' : '移动指针偏移拓扑核心 · 自动遵循减少动态效果设置。'
-      span.instrument-coords#field-coords (0.00, 0.00)
+          | 理解物质的秩序与涌现。
+      p.hero-institution(data-reveal style='--delay: 120ms')= en ? 'Joint PhD candidate at Eastern Institute of Technology, Ningbo & University of Science and Technology of China. Investigating quantum algorithms, magnetism, spin textures, and nonlinear optics.' : '宁波东方理工大学与中国科学技术大学联合培养博士研究生。研究围绕量子计算、强关联磁性、拓扑自旋织构与非线性光学响应展开。'
+      .home-actions(data-reveal style='--delay: 180ms')
+        a.button.button-primary(href=url_for(en ? '/en/research/' : '/research/'))
+          span= en ? 'Explore research' : '进入研究版图'
+          span.btn-arrow(aria-hidden='true') →
+        a.button.button-secondary(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Field notes' : '科研笔记'
+        a.text-link(href=url_for(en ? '/en/publications/' : '/publications/'))
+          = en ? 'Publications' : '学术论文'
+          span(aria-hidden='true') ↗
+      if directions.length
+        .hero-sector-strip(data-reveal style='--delay: 240ms' aria-label=en ? 'Research sectors' : '研究方向快捷索引')
+          each direction in directions
+            a.sector-index-link(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id))
+              span.sector-num= direction.index
+              span.sector-lbl= shortSector[direction.id] || (en ? direction.title_en : direction.title_zh)
+    .hero-instrument(data-reveal style='--delay: 140ms' aria-label=en ? 'Interactive topological field canvas' : '交互式拓扑物理场画布')
+      .instrument-bar
+        span.instrument-title#instrument-title FIG. 01 · S(r) SKYRMION
+        .mode-switch(role='tablist' aria-label=en ? 'Field visualization mode' : '物理场模式切换')
+          button.mode-tab.is-active(type='button' role='tab' aria-selected='true' data-mode='skyrmion')
+            span S(r)
+          button.mode-tab(type='button' role='tab' aria-selected='false' data-mode='berry')
+            span Ω(k)
+      .canvas-stage#canvas-stage
+        canvas#skyrmion-canvas(aria-hidden='true')
+        .canvas-hint#canvas-hint= en ? 'Move to steer · Click to pulse' : '移动扰动 · 点击激发'
+      .instrument-footer
+        .telemetry-cell
+          span.t-label#field-q-label Q
+          span.t-val#field-q-value -1.00
+        .telemetry-cell
+          span.t-label#field-p-label γ
+          span.t-val#field-p-value 0.28π
+        .telemetry-cell.telemetry-coords
+          span.t-label r/a
+          span.t-val#field-coords (0.00, 0.00)
 section.home-section.home-research(aria-labelledby='research-heading')
-  .section-heading
-    p.eyebrow= en ? '01 / RESEARCH' : '01 / 研究方向'
+  .section-heading(data-reveal)
+    .section-index-line
+      span.section-num 01
+      span.section-label= en ? 'RESEARCH ARCHITECTURE' : '研究方向'
     .section-heading-row
       h2#research-heading= en ? 'Four ways into the same question.' : '从四个方向，靠近同一个问题。'
-      a.text-link(href=url_for(en ? '/en/research/' : '/research/'))= en ? 'Research map ↗' : '查看研究地图 ↗'
+      a.text-link(href=url_for(en ? '/en/research/' : '/research/'))
+        = en ? 'Research map' : '查看研究地图'
+        span(aria-hidden='true') ↗
   .direction-grid
-    each direction in directions
+    each direction, idx in directions
       - var tags = tagMap[direction.id] || []
-      a.direction-item.bento-card(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id))
+      a.direction-item.bento-card(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id) data-reveal style=`--delay: ${idx * 65}ms`)
         .direction-top
           span.direction-index= direction.index
           span.direction-arrow(aria-hidden='true') ↗
+        .direction-schematic(aria-hidden='true')
+          if direction.id === 'quantum'
+            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
+              line(x1='8' y1='18' x2='172' y2='18' stroke-opacity='0.35')
+              line(x1='8' y1='34' x2='172' y2='34' stroke-opacity='0.35')
+              line(x1='8' y1='50' x2='172' y2='50' stroke-opacity='0.35')
+              rect(x='30' y='9' width='18' height='18' rx='2' stroke='var(--accent)' fill='var(--accent-soft)')
+              rect(x='78' y='25' width='18' height='18' rx='2' stroke='currentColor' stroke-opacity='0.6' fill='var(--bg-elevated)')
+              rect(x='128' y='41' width='18' height='18' rx='2' stroke='var(--accent)' fill='var(--accent-soft)')
+              line(x1='58' y1='18' x2='58' y2='50' stroke='var(--accent)')
+              circle(cx='58' cy='18' r='2.5' fill='var(--accent)' stroke='none')
+              circle(cx='58' cy='50' r='5' stroke='var(--accent)')
+              line(x1='112' y1='18' x2='112' y2='34' stroke='currentColor' stroke-opacity='0.65')
+              circle(cx='112' cy='18' r='2.5' fill='currentColor' stroke='none')
+              circle(cx='112' cy='34' r='5' stroke='currentColor' stroke-opacity='0.65')
+          else if direction.id === 'first-principles'
+            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
+              path(d='M24 34 L50 18 L76 34 L50 50 Z' stroke-opacity='0.35')
+              path(d='M76 34 L102 18 L128 34 L102 50 Z' stroke='var(--accent)' stroke-opacity='0.8')
+              path(d='M128 34 L154 18' stroke-opacity='0.3')
+              path(d='M128 34 L154 50' stroke-opacity='0.3')
+              path(d='M16 46 Q52 12 90 34 T164 20' stroke='var(--accent)' stroke-dasharray='3 3' stroke-opacity='0.75')
+              circle(cx='24' cy='34' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
+              circle(cx='50' cy='18' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
+              circle(cx='76' cy='34' r='3.5' fill='var(--accent)' stroke='none')
+              circle(cx='102' cy='18' r='3' fill='var(--accent)' stroke='none')
+              circle(cx='102' cy='50' r='3' fill='currentColor' fill-opacity='0.5' stroke='none')
+              circle(cx='128' cy='34' r='3.5' fill='var(--accent)' stroke='none')
+              circle(cx='50' cy='50' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
+          else if direction.id === 'micromagnetics'
+            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
+              circle(cx='90' cy='34' r='26' stroke-opacity='0.22' stroke-dasharray='2 4')
+              circle(cx='90' cy='34' r='16' stroke='var(--accent)' stroke-opacity='0.55')
+              circle(cx='90' cy='34' r='6' stroke='var(--pole-neg-hex)' fill='var(--pole-neg-soft)')
+              line(x1='44' y1='34' x2='58' y2='34' stroke-opacity='0.5')
+              line(x1='122' y1='34' x2='136' y2='34' stroke-opacity='0.5')
+              line(x1='90' y1='2' x2='90' y2='10' stroke-opacity='0.5')
+              line(x1='90' y1='58' x2='90' y2='66' stroke-opacity='0.5')
+              path(d='M68 20 Q90 6 112 20' stroke='var(--accent)' stroke-opacity='0.85')
+              path(d='M112 48 Q90 62 68 48' stroke='var(--accent)' stroke-opacity='0.85')
+          else
+            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
+              polygon(points='90,6 122,22 122,46 90,62 58,46 58,22' stroke-opacity='0.35')
+              polygon(points='90,14 114,26 114,42 90,54 66,42 66,26' stroke='var(--accent)' stroke-opacity='0.65' stroke-dasharray='3 2')
+              circle(cx='58' cy='22' r='4.5' fill='var(--accent-soft)' stroke='var(--accent)')
+              circle(cx='122' cy='22' r='4.5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
+              circle(cx='58' cy='46' r='4.5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
+              circle(cx='122' cy='46' r='4.5' fill='var(--accent-soft)' stroke='var(--accent)')
+              path(d='M20 48 Q42 46 58 22' stroke-opacity='0.3')
+              path(d='M122 46 Q138 22 160 20' stroke-opacity='0.3')
         .direction-body
           h3= en ? direction.title_en : direction.title_zh
           p= en ? direction.detail_en : direction.detail_zh
@@ -57,65 +138,100 @@ section.home-section.home-research(aria-labelledby='research-heading')
           .direction-tags
             each t in tags
               span.tag-chip= t
-section.home-section.home-about
-  .about-telemetry
-    .telemetry-head
-      span.telemetry-dot(aria-hidden='true')
-      span= en ? 'SCHOLAR PROFILE' : '学者档案'
-    dl.telemetry-list
-      .telemetry-row
-        dt LOC
+section.home-section.home-about(aria-labelledby='about-heading')
+  .about-spec-ledger(data-reveal)
+    .spec-head
+      span.spec-dot(aria-hidden='true')
+      span= en ? 'SCHOLAR DOSSIER' : '学者档案'
+      span.spec-count= en ? 'REF 02' : '档案 02'
+    dl.spec-list
+      .spec-row
+        dt= en ? 'AFFIL' : '机构'
+        dd= en ? 'EIT Ningbo × USTC' : '宁波东方理工 · 中科大联培'
+      .spec-row
+        dt= en ? 'ROLE' : '身份'
+        dd= en ? 'PhD Candidate, Physics' : '物理学博士研究生'
+      .spec-row
+        dt= en ? 'LOC' : '坐标'
         dd= en ? 'Ningbo / Hefei, CN' : '宁波 / 合肥'
-      .telemetry-row
-        dt AFFIL
-        dd= en ? 'EIT · USTC Joint PhD' : '宁波东方理工 · 中科大联培'
-      .telemetry-row
-        dt FOCUS
-        dd= en ? 'Theory & Computation' : '凝聚态理论与计算'
-      .telemetry-row
-        dt STACK
-        dd Python · Julia · VASP · mumax3
-  .about-copy
-    p.eyebrow= en ? '02 / POSITION' : '02 / 所在之处'
-    h2= en ? 'A research notebook between Ningbo and Hefei.' : '一份往返宁波与合肥的研究笔记。'
-    p.about-desc= en ? 'I am a physics PhD candidate in a joint programme at Eastern Institute of Technology, Ningbo and the University of Science and Technology of China. This site collects models, numerical experiments, and reproducible research workflows.' : '我是一名物理学博士研究生，目前在宁波东方理工大学与中国科学技术大学联合培养。这里记录微观模型、数值实验与可复现的科研工作流。'
-    a.text-link(href=url_for(en ? '/en/about/' : '/about/'))= en ? 'More about Bowen ↗' : '进一步了解 ↗'
+      .spec-row
+        dt= en ? 'METHODS' : '方法'
+        dd= en ? 'DFT · LLB · Wannier · VQE' : 'DFT · LLB · Wannier · VQE'
+      .spec-row
+        dt= en ? 'STACK' : '工具'
+        dd Python · Julia · C++ · VASP · mumax3
+      .spec-row
+        dt= en ? 'INDEX' : '收录'
+        dd= en ? `${totalPosts} Notes · ${totalPubs} Entries` : `${totalPosts} 篇笔记 · ${totalPubs} 条文献`
+  .about-copy(data-reveal style='--delay: 90ms')
+    .section-index-line
+      span.section-num 02
+      span.section-label= en ? 'POSITION & METHOD' : '所在与方法'
+    h2#about-heading= en ? 'A working monograph between Ningbo and Hefei.' : '一份往返宁波与合肥的研究手稿。'
+    p.about-desc= en ? 'I treat theoretical physics as an executable craft: every model assumption, numerical approximation, error bar, and figure belongs in a versioned, reproducible chain. This space gathers research logs, toolchains, and formal publications.' : '我将理论与计算物理视为一门可执行的工艺：每一条模型假设、数值近似、误差估计与图表输出，都应落在清晰、可追溯、可复现的链条之中。这里汇集科研日志、计算工具链与正式发表。'
+    .about-links
+      a.text-link(href=url_for(en ? '/en/about/' : '/about/'))
+        = en ? 'More about Bowen' : '进一步了解'
+        span(aria-hidden='true') ↗
+      a.text-link.text-link-muted(href=url_for(en ? '/en/cv/' : '/cv/'))
+        = en ? 'Curriculum Vitae' : '学术简历'
+        span(aria-hidden='true') ↗
 section.home-section.home-notes(aria-labelledby='notes-heading')
-  .section-heading
-    p.eyebrow= en ? '03 / FIELD NOTES' : '03 / 近期笔记'
+  .section-heading(data-reveal)
+    .section-index-line
+      span.section-num 03
+      span.section-label= en ? 'FIELD NOTES' : '近期笔记'
     .section-heading-row
       h2#notes-heading= en ? 'Recent writing' : '最近写下的内容'
-      a.text-link(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'All notes ↗' : '全部笔记 ↗'
-  .notes-list
-    each post in posts
+      a.text-link(href=url_for(en ? '/en/archives/' : '/archives/'))
+        = en ? 'All notes' : '全部笔记'
+        span(aria-hidden='true') ↗
+  .notes-ledger
+    each post, idx in posts
       - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
-      a.note-row(href=url_for(post.path))
+      - var excerpt = post.excerpt ? strip_html(post.excerpt).replace(/\s+/g, ' ').trim().substring(0, 128) : (post.description || '')
+      a.note-row(href=url_for(post.path) data-reveal style=`--delay: ${idx * 45}ms`)
+        span.note-idx= String(idx + 1).padStart(2, '0')
         time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
         .note-content
           .note-title-line
             span.note-title= post.title
             if cat
               span.note-cat= cat
-          if post.excerpt
-            p= strip_html(post.excerpt).replace(/\s+/g, ' ').trim().substring(0, 120)
+          if excerpt
+            p.note-excerpt= excerpt
         span.note-arrow(aria-hidden='true') ↗
-section.home-contact
-  .contact-panel.bento-card
-    .contact-inner
-      p.eyebrow= en ? '04 / CONTACT' : '04 / 联系'
-      h2= en ? 'Let’s exchange ideas.' : '关于物理，或一个新的想法。'
-      p.contact-desc= en ? 'Always glad to discuss condensed matter models, numerical pipelines, or potential collaborations.' : '欢迎交流凝聚态模型、数值计算流程或潜在合作。'
-      .contact-email-row
-        a.contact-email(href=`mailto:${profile.email}`)= profile.email
-        button.button.button-secondary.copy-email-btn#copy-email-btn(type='button' data-email=profile.email data-label=en ? 'Copy email' : '复制邮箱' data-copied=en ? 'Copied!' : '已复制')
-          svg(width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+section.home-contact(aria-labelledby='contact-heading' data-reveal)
+  .contact-colophon
+    .contact-top
+      .section-index-line
+        span.section-num 04
+        span.section-label= en ? 'CORRESPONDENCE' : '交流与联系'
+      h2#contact-heading
+        if en
+          | Open to rigorous questions
+          br
+          em &amp; new collaborations.
+        else
+          | 关于物理，
+          br
+          | 或一个新的合作想法。
+      p.contact-desc= en ? 'Always glad to discuss condensed matter models, reproducible workflows, or joint numerical projects.' : '欢迎交流凝聚态理论模型、可复现计算流程，以及任何有意思的科研问题。'
+    .contact-action-bar
+      .contact-email-group
+        a.contact-email(href=`mailto:${profile.email || 'bwphys@163.com'}`)= profile.email || 'bwphys@163.com'
+        button.button.button-secondary.copy-email-btn#copy-email-btn(type='button' data-email=profile.email || 'bwphys@163.com' data-label=en ? 'Copy email' : '复制邮箱' data-copied=en ? 'Copied' : '已复制')
+          svg(width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
             rect(x='9' y='9' width='13' height='13' rx='2')
             path(d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1')
           span= en ? 'Copy email' : '复制邮箱'
       .contact-links
-        a.pub-pill(href=profile.github target='_blank' rel='noopener')
+        a.pub-pill(href=profile.github || 'https://github.com/bowenphys' target='_blank' rel='noopener')
           | GitHub
           span(aria-hidden='true') ↗
+        a.pub-pill(href=url_for(en ? '/en/publications/' : '/publications/'))
+          = en ? 'Publications' : '论文'
+          span(aria-hidden='true') ↗
         a.pub-pill(href=url_for(en ? '/en/cv/' : '/cv/'))
-          = en ? 'Curriculum Vitae' : '个人简历'
+          = en ? 'CV' : '简历'
           span(aria-hidden='true') ↗

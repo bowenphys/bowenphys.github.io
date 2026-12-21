@@ -11,7 +11,7 @@ menu:
       path: /projects/
     - label: 笔记
       path: /archives/
-    - label: 论文入口
+    - label: 论文
       path: /publications/
     - label: 关于
       path: /about/

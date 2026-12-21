@@ -3,13 +3,16 @@ extends _layout.pug
 block content
   if page.current && page.current > 1
     - var items = page.posts.toArray ? page.posts.toArray() : page.posts
-    - var en = page.lang === 'en'
+    - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
     article.content-page.archive-page
       .content-header
-        p.eyebrow= en ? 'BOWEN / ARCHIVE' : 'BOWEN / 归档'
+        .section-index-line
+          span.section-num ARC
+          span.section-label= en ? 'FIELD NOTES' : '归档索引'
         h1= en ? 'Field notes' : '科研笔记'
-      .archive-list
-        each post in items
+        p.page-intro= en ? `Page ${page.current} of ${page.total}.` : `第 ${page.current} / ${page.total} 页。`
+      .archive-ledger
+        each post, idx in items
           - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
           a.archive-row(href=url_for(post.path))
             time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')

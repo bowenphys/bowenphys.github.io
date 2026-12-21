@@ -17,68 +17,74 @@ doctype html
 -   }
 -   return normalizedPath.indexOf(target) === 0;
 - }
+- var profile = site.data.profile || {}
+- var hasMermaid = Boolean(page.mermaid || (page.content && /<(?:figure|code)[^>]*class=["'][^"']*\bmermaid\b/.test(page.content)))
 html(lang=language data-theme=defaultTheme)
   head
     meta(charset='UTF-8')
     meta(name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover')
-    meta(name='theme-color' content=defaultTheme === 'light' ? '#f8fafc' : '#09090b')
-    meta(name='description' content=config.description)
+    meta(name='theme-color' content=defaultTheme === 'light' ? '#FAFAFA' : '#07080A')
+    meta(name='description' content=page.description || config.description)
     meta(name='author' content=config.author)
-    title= page.title && page.title !== 'Bowen' ? `${page.title} · Bowen` : 'Bowen · Condensed matter theory'
+    title= page.title && page.title !== 'Bowen' ? `${page.title} · Bowen` : (isEnglish ? 'Bowen · Condensed Matter Theory' : 'Bowen · 凝聚态物理理论')
     script.
       (function () {
+        document.documentElement.classList.add('js-ready');
         try {
           var saved = localStorage.getItem('bowen-theme');
           var theme = saved === 'light' || saved === 'dark' ? saved : '#{defaultTheme}';
           document.documentElement.dataset.theme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#09090b');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#FAFAFA' : '#07080A');
         } catch (e) {}
       })();
     link(rel='icon' href=url_for(theme.favicon || '/favicon.ico'))
     link(rel='preconnect' href='https://fonts.googleapis.com')
     link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='anonymous')
-    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap')
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap')
     link(rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css')
     link(rel='stylesheet' href=url_for('/css/bowen.css'))
-    if page.mermaid || (page.content && /<(?:figure|code)[^>]*class=["'][^"']*\bmermaid\b/.test(page.content))
+    if hasMermaid
       script(src='https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js' defer)
     if page.canonical
       link(rel='canonical' href=page.canonical)
   body(class=isEnglish ? 'is-en' : 'is-zh')
+    .reading-progress#reading-progress(aria-hidden='true')
+      .reading-progress-bar#reading-progress-bar
     a.skip-link(href='#main-content')= isEnglish ? 'Skip to content' : '跳到正文'
-    header.site-header
+    header.site-header#site-header
       .site-header-inner
         a.wordmark(href=url_for(isEnglish ? '/en/' : '/'))
           span.wordmark-mark(aria-hidden='true')
-            svg(width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5')
-              rect(x='2.5' y='2.5' width='11' height='11' rx='2')
-              circle(cx='8' cy='8' r='2.2' fill='currentColor' stroke='none')
+            svg(width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.35')
+              polygon(points='8,1.5 13.8,4.85 13.8,11.15 8,14.5 2.2,11.15 2.2,4.85')
+              circle(cx='8' cy='8' r='1.7' fill='currentColor' stroke='none')
           span.wordmark-name Bowen
-          span.wordmark-sub= isEnglish ? 'CMT' : '凝聚态'
+          span.wordmark-divider(aria-hidden='true') /
+          span.wordmark-sub= isEnglish ? 'CMT' : '理论物理'
         nav.site-nav(aria-label=isEnglish ? 'Main navigation' : '主导航')
           each item in navItems
             a.nav-link(href=url_for(item.path) class=isNavActive(item.path) ? 'is-active' : '')= item.label
         .header-actions
           button.search-trigger#search-toggle(type='button' aria-label=isEnglish ? 'Search (Cmd+K)' : '搜索 (Cmd+K)' aria-expanded='false')
-            svg(width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+            svg(width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
               circle(cx='11' cy='11' r='7')
               line(x1='20' y1='20' x2='16.2' y2='16.2')
             span.search-trigger-text= isEnglish ? 'Search' : '搜索'
             kbd.kbd-hint ⌘K
           button.icon-button#theme-toggle(type='button' aria-label=isEnglish ? 'Toggle theme' : '切换主题')
-            svg.icon-sun(width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+            svg.icon-sun(width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
               circle(cx='12' cy='12' r='4')
               path(d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41')
-            svg.icon-moon(width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+            svg.icon-moon(width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
               path(d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z')
           a.language-link#language-link(href=url_for(languagePath) data-target=languagePath data-home=url_for(isEnglish ? '/' : '/en/') aria-label=isEnglish ? 'Switch to Chinese' : '切换为英文')= isEnglish ? '中' : 'EN'
           button.menu-toggle#menu-toggle(type='button' aria-label=isEnglish ? 'Open menu' : '打开菜单' aria-expanded='false')
-            svg.icon-menu(width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' aria-hidden='true')
+            svg.icon-menu(width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' aria-hidden='true')
               line(x1='4' y1='7' x2='20' y2='7')
               line(x1='4' y1='12' x2='20' y2='12')
               line(x1='4' y1='17' x2='20' y2='17')
-            svg.icon-close(width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' aria-hidden='true')
+            svg.icon-close(width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' aria-hidden='true')
               line(x1='6' y1='6' x2='18' y2='18')
               line(x1='18' y1='6' x2='6' y2='18')
     main#main-content
@@ -88,39 +94,57 @@ html(lang=language data-theme=defaultTheme)
         block content
     footer.site-footer
       .footer-inner
-        .footer-grid
-          p.footer-signature
-            span.footer-dot(aria-hidden='true')
-            | Bowen · Condensed Matter Theory
-          p.footer-note= isEnglish ? 'Notes on models, materials, and reproducible computation.' : '记录模型、材料与可复现的计算。'
-          a.footer-contact(href=`mailto:${site.data.profile.email}`)= site.data.profile.email
+        .footer-top
+          .footer-brand
+            p.footer-signature
+              span.footer-dot(aria-hidden='true')
+              span Bowen
+              span.footer-sep /
+              span.footer-role= isEnglish ? 'Condensed Matter Theory' : '凝聚态物理理论与计算'
+            p.footer-affil= isEnglish ? 'Eastern Institute of Technology, Ningbo × USTC' : '宁波东方理工大学 × 中国科学技术大学'
+            p.footer-motto= isEnglish ? 'Models, materials, and reproducible numerical craft.' : '以微观模型、第一性原理与可复现计算理解物质。'
+          nav.footer-nav(aria-label=isEnglish ? 'Footer navigation' : '页脚导航')
+            p.footer-nav-label= isEnglish ? 'INDEX' : '索引'
+            .footer-nav-links
+              each item in navItems
+                a(href=url_for(item.path))= item.label
+              a(href=url_for(isEnglish ? '/en/cv/' : '/cv/'))= isEnglish ? 'CV' : '简历'
+          .footer-connect
+            p.footer-nav-label= isEnglish ? 'CONNECT' : '联系'
+            a.footer-email(href=`mailto:${profile.email || 'bwphys@163.com'}`)= profile.email || 'bwphys@163.com'
+            .footer-ext-links
+              a(href=profile.github || 'https://github.com/bowenphys' target='_blank' rel='noopener') GitHub ↗
+              a(href=url_for('/atom.xml')) RSS ↗
+              a(href=url_for(languagePath))= isEnglish ? '中文版 ↗' : 'English ↗'
         .footer-bottom
-          p.footer-legal © #{new Date().getFullYear()} Bowen
-          .footer-meta
-            a(href=site.data.profile.github target='_blank' rel='noopener') GitHub
-            span ·
-            a(href=url_for('/atom.xml')) RSS
+          p.footer-legal © #{new Date().getFullYear()} Bowen · #{isEnglish ? 'Ningbo / Hefei' : '宁波 / 合肥'}
+          p.footer-colophon= isEnglish ? 'Set in Inter, Newsreader & JetBrains Mono.' : 'Inter · Newsreader · JetBrains Mono'
     .search-panel#search-panel(role='dialog' aria-modal='true' aria-labelledby='search-title' aria-hidden='true' inert='inert')
       .cmd-palette
         .cmd-palette-head
           span.cmd-search-icon(aria-hidden='true')
-            svg(width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round')
+            svg(width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round')
               circle(cx='11' cy='11' r='7')
               line(x1='20' y1='20' x2='16.2' y2='16.2')
           h2.visually-hidden#search-title= isEnglish ? 'Search notes' : '搜索笔记'
           label.visually-hidden(for='search-input')= isEnglish ? 'Search' : '搜索'
-          input#search-input(type='search' autocomplete='off' spellcheck='false' placeholder=isEnglish ? 'Search notes, topics, equations…' : '搜索笔记标题、正文关键词…')
+          input#search-input(type='search' autocomplete='off' spellcheck='false' placeholder=isEnglish ? 'Jump to a page or search notes…' : '跳转页面或搜索笔记关键词…')
           button.cmd-close#search-close(type='button' aria-label=isEnglish ? 'Close search' : '关闭搜索')
             kbd ESC
         .search-results#search-results
         .cmd-palette-footer
-          span
-            kbd ↑↓
-            = isEnglish ? ' Navigate' : ' 选择'
-          span
-            kbd ↵
-            = isEnglish ? ' Open' : ' 打开'
-          span
-            kbd ESC
-            = isEnglish ? ' Close' : ' 关闭'
+          .cmd-hints
+            span
+              kbd ↑↓
+              = isEnglish ? 'Navigate' : '选择'
+            span
+              kbd ↵
+              = isEnglish ? 'Open' : '打开'
+            span
+              kbd ESC
+              = isEnglish ? 'Close' : '关闭'
+          span.cmd-count#search-count
+    .tactile-toast#tactile-toast(role='status' aria-live='polite' aria-hidden='true')
+      span.toast-dot(aria-hidden='true')
+      span.toast-text#tactile-toast-text
     script(src=url_for('/js/bowen.js') defer)
