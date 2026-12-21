@@ -113,16 +113,18 @@
             revealObserver.unobserve(entry.target);
           });
         },
-        { rootMargin: '0px 0px -40px 0px', threshold: 0.04 }
+        { rootMargin: '0px 0px 40px 0px', threshold: 0.01 }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
-      // Guarantee above-the-fold items never linger hidden
-      window.setTimeout(() => {
+      // Guarantee visible & near-viewport items reveal crisply
+      const flushVisible = () => {
         revealEls.forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 1.15) el.classList.add('is-revealed');
+          if (rect.top < window.innerHeight * 1.25) el.classList.add('is-revealed');
         });
-      }, 280);
+      };
+      window.setTimeout(flushVisible, 160);
+      window.addEventListener('scroll', flushVisible, { passive: true });
     }
   }
 
@@ -144,25 +146,27 @@
 
   const quickNavItems = isEnglish
     ? [
-        { title: 'Research Architecture', meta: 'PAGE', url: '/en/research/', snippet: 'Quantum computing, first-principles, micromagnetics, and Wannier optics.' },
-        { title: 'Projects & Toolchains', meta: 'PAGE', url: '/en/projects/', snippet: 'Modular scientific workflows and open numerical code.' },
-        { title: 'Publications', meta: 'BIB', url: '/en/publications/', snippet: 'Formal papers, preprints, and BibTeX records.' },
-        { title: 'Field Notes Archive', meta: 'ARC', url: '/en/archives/', snippet: 'Complete chronological log of research notes.' },
-        { title: 'About Bowen', meta: 'DOC', url: '/en/about/', snippet: 'Scholar profile, affiliation, and research manifesto.' },
-        { title: 'Curriculum Vitae', meta: 'CV', url: '/en/cv/', snippet: 'Academic background, skills, and talks.' }
+        { title: 'Research Areas', meta: 'PAGE', url: '/en/research/', snippet: 'First-principles magnetism, skyrmions, Wannier optics, and VQE.' },
+        { title: 'Code & Tools', meta: 'CODE', url: '/en/projects/', snippet: 'Open-source scripts and solvers for DFT, mumax3, and Wannier90.' },
+        { title: 'Publications', meta: 'BIB', url: '/en/publications/', snippet: 'Journal articles, arXiv preprints, and BibTeX citations.' },
+        { title: 'Notes Archive', meta: 'NOTES', url: '/en/archives/', snippet: 'All calculation logs, setup guides, and troubleshooting notes.' },
+        { title: 'About', meta: 'INFO', url: '/en/about/', snippet: 'Background, advisor, and daily computing stack.' },
+        { title: 'Curriculum Vitae', meta: 'CV', url: '/en/cv/', snippet: 'Education, publications, talks, and awards.' }
       ]
     : [
-        { title: '研究方向', meta: 'PAGE', url: '/research/', snippet: '量子计算、第一性原理、微磁学与 Wannier 非线性光学。' },
-        { title: '项目与工具链', meta: 'PAGE', url: '/projects/', snippet: '可维护、可回放、可扩展的科研计算模块。' },
-        { title: '学术论文', meta: 'BIB', url: '/publications/', snippet: '论文发表、预印本与一键 BibTeX 引用。' },
-        { title: '全部科研笔记', meta: 'ARC', url: '/archives/', snippet: '按年份归档的全部研究日志与记录。' },
-        { title: '关于 Bowen', meta: 'DOC', url: '/about/', snippet: '研究者档案、学术背景与方法论。' },
-        { title: '学术简历', meta: 'CV', url: '/cv/', snippet: '教育经历、核心技能与报告记录。' }
+        { title: '研究方向', meta: '方向', url: '/research/', snippet: '二维磁性材料、斯格明子动力学、Wannier 非线性光学与 VQE。' },
+        { title: '开源代码与工具', meta: '代码', url: '/projects/', snippet: '平时整理的第一性原理分析、微磁模拟与后处理脚本。' },
+        { title: '论文列表', meta: '论文', url: '/publications/', snippet: '已发表期刊论文、arXiv 预印本与 BibTeX 引用。' },
+        { title: '全部笔记', meta: '归档', url: '/archives/', snippet: '按时间排列的计算记录、软件配置与踩坑备忘。' },
+        { title: '关于我', meta: '简介', url: '/about/', snippet: '个人简介、教育经历与常用计算工具。' },
+        { title: '个人简历 (CV)', meta: '简历', url: '/cv/', snippet: '教育背景、代表论文、会议报告与获奖情况。' }
       ];
 
   const stripText = (html = '') => {
     const tmp = document.createElement('div');
     tmp.innerHTML = html;
+    // Remove KaTeX MathML/annotation/SVG noise so search snippets stay crisp
+    tmp.querySelectorAll('.katex-mathml, annotation, .katex-html, script, style, .lab-doc-eyebrow').forEach((el) => el.remove());
     return (tmp.textContent || '').replace(/\s+/g, ' ').trim();
   };
 
@@ -200,12 +204,22 @@
       const response = await fetch('/search.xml');
       if (!response.ok) throw new Error(`Search index failed: ${response.status}`);
       const xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
-      searchIndex = [...xml.querySelectorAll('entry')].map((entry) => ({
-        title: entry.querySelector('title')?.textContent || '',
-        url: entry.querySelector('url')?.textContent || '',
-        text: stripText(entry.querySelector('content')?.textContent || ''),
-        date: entry.querySelector('pubDate')?.textContent || ''
-      }));
+      searchIndex = [...xml.querySelectorAll('entry')]
+        .map((entry, idx) => ({
+          title: entry.querySelector('title')?.textContent || '',
+          url: entry.querySelector('url')?.textContent || '',
+          text: stripText(entry.querySelector('content')?.textContent || ''),
+          date: entry.querySelector('pubDate')?.textContent || '',
+          order: idx
+        }))
+        .sort((a, b) => {
+          const am = a.url.match(/\/posts\/(\d{4})\/(\d{2})\//);
+          const bm = b.url.match(/\/posts\/(\d{4})\/(\d{2})\//);
+          const ak = am ? Number(am[1]) * 100 + Number(am[2]) : 0;
+          const bk = bm ? Number(bm[1]) * 100 + Number(bm[2]) : 0;
+          if (bk !== ak) return bk - ak;
+          return b.order - a.order;
+        });
     } catch {
       searchIndex = null;
       results.replaceChildren();
@@ -238,12 +252,18 @@
 
   const makeSnippet = (text, query) => {
     if (!text) return '';
-    if (!query) return text.slice(0, 96);
+    if (!query) {
+      return text.length > 84 ? `${text.slice(0, 84).replace(/[\s,.;:，。；：]+$/, '')}…` : text;
+    }
     const pos = text.toLowerCase().indexOf(query.toLowerCase());
-    if (pos < 0) return text.slice(0, 96);
-    const start = Math.max(0, pos - 28);
+    if (pos < 0) {
+      return text.length > 84 ? `${text.slice(0, 84).replace(/[\s,.;:，。；：]+$/, '')}…` : text;
+    }
+    const start = Math.max(0, pos - 24);
     const prefix = start > 0 ? '…' : '';
-    return prefix + text.slice(start, pos + query.length + 68);
+    const slice = text.slice(start, pos + query.length + 60);
+    const suffix = pos + query.length + 60 < text.length ? '…' : '';
+    return `${prefix}${slice}${suffix}`;
   };
 
   const addResultLink = (item, cleanQuery, idx) => {
@@ -288,6 +308,15 @@
     results.append(el);
   };
 
+  let recentNotesData = null;
+  try {
+    const recentEl = document.querySelector('#recent-notes-data');
+    if (recentEl) {
+      const parsed = JSON.parse(recentEl.textContent || '[]');
+      if (Array.isArray(parsed) && parsed.length) recentNotesData = parsed;
+    }
+  } catch { /* fallback to searchIndex */ }
+
   const renderSearch = (query = '') => {
     if (!results) return;
     const clean = query.trim();
@@ -299,9 +328,10 @@
     if (!clean) {
       appendGroupLabel(isEnglish ? 'QUICK NAVIGATION' : '快速跳转');
       quickNavItems.forEach((item) => addResultLink(item, '', currentLinks.length));
-      if (searchIndex?.length) {
+      const recentList = recentNotesData ? recentNotesData.slice(0, 4) : (searchIndex?.length ? searchIndex.slice(0, 4) : []);
+      if (recentList.length) {
         appendGroupLabel(isEnglish ? 'RECENT NOTES' : '近期笔记');
-        searchIndex.slice(0, 4).forEach((item) => addResultLink(item, '', currentLinks.length));
+        recentList.forEach((item) => addResultLink(item, '', currentLinks.length));
       }
       if (searchCount) {
         searchCount.textContent = isEnglish
@@ -439,6 +469,7 @@
     const qValEl = document.querySelector('#field-q-value');
     const pLabelEl = document.querySelector('#field-p-label');
     const pValEl = document.querySelector('#field-p-value');
+    const rLabelEl = document.querySelector('#field-r-label');
     const coordsEl = document.querySelector('#field-coords');
     const modeTabs = [...document.querySelectorAll('.mode-tab[data-mode]')];
 
@@ -463,13 +494,13 @@
       const dark = root.dataset.theme !== 'light';
       return {
         dark,
-        pos: dark ? [109, 156, 245] : [26, 79, 214],     // Ice-Cobalt / Ultramarine
-        neg: dark ? [224, 122, 95] : [194, 65, 12],     // Copper-Amber / Terracotta
-        neutral: dark ? [138, 147, 164] : [110, 120, 138],
+        pos: dark ? [122, 165, 248] : [26, 79, 214],     // Ice-Cobalt / Ultramarine
+        neg: dark ? [226, 130, 99] : [194, 65, 12],      // Copper-Amber / Terracotta
+        neutral: dark ? [150, 160, 178] : [100, 110, 128],
         coreTip: dark ? [244, 246, 250] : [10, 13, 18],
-        guide: dark ? 'rgba(244,246,250,0.06)' : 'rgba(10,13,18,0.075)',
-        guideAccent: dark ? 'rgba(109,156,245,0.30)' : 'rgba(26,79,214,0.28)',
-        label: dark ? 'rgba(138,147,164,0.72)' : 'rgba(85,94,109,0.75)'
+        guide: dark ? 'rgba(244,246,250,0.08)' : 'rgba(10,13,18,0.08)',
+        guideAccent: dark ? 'rgba(122,165,248,0.34)' : 'rgba(26,79,214,0.3)',
+        label: dark ? 'rgba(176,186,204,0.85)' : 'rgba(72,82,98,0.85)'
       };
     };
 
@@ -486,12 +517,21 @@
         if (qValEl) qValEl.textContent = '-1.00';
         if (pLabelEl) pLabelEl.textContent = 'γ';
         if (pValEl) pValEl.textContent = `${(state.helicity / Math.PI).toFixed(2)}π`;
-      } else {
+        if (rLabelEl) rLabelEl.textContent = 'r/a';
+      } else if (state.mode === 'berry') {
         if (titleEl) titleEl.textContent = 'FIG. 02 · Ω(k) BERRY';
         if (qLabelEl) qLabelEl.textContent = 'Cᵥ';
         if (qValEl) qValEl.textContent = '±1';
         if (pLabelEl) pLabelEl.textContent = 'Δ/t';
         if (pValEl) pValEl.textContent = (0.45 + Math.abs(state.coreY) * 0.25).toFixed(2);
+        if (rLabelEl) rLabelEl.textContent = 'k/π';
+      } else {
+        if (titleEl) titleEl.textContent = 'FIG. 03 · E(k) DIRAC';
+        if (qLabelEl) qLabelEl.textContent = 'M/t';
+        if (qValEl) qValEl.textContent = (Math.abs(state.coreY) * 0.65).toFixed(2);
+        if (pLabelEl) pLabelEl.textContent = 'ν';
+        if (pValEl) pValEl.textContent = '±1';
+        if (rLabelEl) rLabelEl.textContent = 'μ/t';
       }
     };
 
@@ -772,13 +812,108 @@
       });
     };
 
+    const drawBandMode = (pal) => {
+      const { width: w, height: h, coreX, coreY, time, pulse } = state;
+      const cx = w * 0.5;
+      const cy = h * 0.53;
+      const scale = Math.min(w, h) * 0.34;
+      const yaw = time * 0.24 + coreX * 0.85;
+      const pitch = 0.42;
+      const gap = 0.04 + Math.abs(coreY) * 0.36 + pulse * 0.14;
+
+      const project = (kx, ky, E) => {
+        const rx = kx * Math.cos(yaw) - ky * Math.sin(yaw);
+        const ry = kx * Math.sin(yaw) + ky * Math.cos(yaw);
+        const py = ry * Math.sin(pitch) - E * Math.cos(pitch);
+        const persp = 1 / (1 + ry * 0.18);
+        return { x: cx + rx * scale * persp, y: cy + py * scale * persp, depth: ry };
+      };
+
+      // Subtle equatorial Fermi plane ellipse (E = 0)
+      ctx.strokeStyle = pal.guideAccent;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const p = project(Math.cos(a) * 1.05, Math.sin(a) * 1.05, 0);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw upper (conduction, cobalt) and lower (valence, copper) Dirac hyperboloid rings
+      const drawSheet = (sign, rgb) => {
+        const rings = 7;
+        for (let rIdx = 1; rIdx <= rings; rIdx++) {
+          const r = (rIdx / rings) * 0.96;
+          const E = sign * Math.sqrt(r * r * 0.92 + gap * gap);
+          const alpha = (pal.dark ? 0.24 : 0.22) + (1 - rIdx / (rings + 1)) * 0.56;
+          ctx.strokeStyle = `rgba(${rgb.join(',')},${alpha.toFixed(3)})`;
+          ctx.lineWidth = rIdx === rings ? 1.45 : 1.05;
+          ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const a = (i / 64) * Math.PI * 2;
+            const p = project(Math.cos(a) * r, Math.sin(a) * r, E);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+        // Meridian ribs
+        const spokes = 12;
+        for (let s = 0; s < spokes; s++) {
+          const a = (s / spokes) * Math.PI * 2;
+          ctx.strokeStyle = `rgba(${rgb.join(',')},${(pal.dark ? 0.28 : 0.24).toFixed(3)})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          for (let rIdx = 0; rIdx <= 20; rIdx++) {
+            const r = (rIdx / 20) * 0.96;
+            const E = sign * Math.sqrt(r * r * 0.92 + gap * gap);
+            const p = project(Math.cos(a) * r, Math.sin(a) * r, E);
+            if (rIdx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+      };
+
+      drawSheet(-1, pal.neg);
+      drawSheet(1, pal.pos);
+
+      // Highlight Dirac / gap-opening apex nodes
+      const topApex = project(0, 0, gap);
+      const botApex = project(0, 0, -gap);
+      ctx.fillStyle = `rgba(${pal.pos.join(',')},0.95)`;
+      ctx.beginPath();
+      ctx.arc(topApex.x, topApex.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(${pal.neg.join(',')},0.95)`;
+      ctx.beginPath();
+      ctx.arc(botApex.x, botApex.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Axis labels
+      ctx.font = '500 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = pal.label;
+      ctx.textAlign = 'center';
+      const pTop = project(0, 0, 1.18);
+      ctx.fillText('E(k)', pTop.x, pTop.y);
+      const pK = project(1.16, 0, 0);
+      ctx.fillText('kₓ', pK.x, pK.y + 3);
+      const pKy = project(0, 1.16, 0);
+      ctx.fillText('kᵧ', pKy.x, pKy.y + 3);
+    };
+
     const drawFrame = () => {
       if (!state.width || !state.height) return;
       const pal = getPalette();
       ctx.clearRect(0, 0, state.width, state.height);
       ctx.save();
       if (state.mode === 'skyrmion') drawSkyrmionMode(pal);
-      else drawBerryMode(pal);
+      else if (state.mode === 'berry') drawBerryMode(pal);
+      else drawBandMode(pal);
       ctx.restore();
     };
 
@@ -810,10 +945,16 @@
       state.coreY += (state.targetY - state.coreY) * 0.07;
 
       if (coordsEl) {
-        coordsEl.textContent = `(${state.coreX.toFixed(2)}, ${(-state.coreY).toFixed(2)})`;
+        if (state.mode === 'band') {
+          coordsEl.textContent = `${(-state.coreY * 0.45).toFixed(2)}`;
+        } else {
+          coordsEl.textContent = `(${state.coreX.toFixed(2)}, ${(-state.coreY).toFixed(2)})`;
+        }
       }
       if (state.mode === 'berry' && pValEl) {
         pValEl.textContent = (0.45 + Math.abs(state.coreY) * 0.25).toFixed(2);
+      } else if (state.mode === 'band' && qValEl) {
+        qValEl.textContent = (Math.abs(state.coreY) * 0.65).toFixed(2);
       }
       drawFrame();
       state.rafId = window.requestAnimationFrame(tick);

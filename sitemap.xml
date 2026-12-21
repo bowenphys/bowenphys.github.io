@@ -11,7 +11,25 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/index-1</loc>
+    <loc>https://bowenphys.github.io/lab-dashboard.json</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/lab-showcase.json</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/lab-world.json</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -56,52 +74,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/lab-dashboard.json</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/lab-world.json</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/lab-showcase.json</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/link/index-1</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/comment/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/categories/</loc>
+    <loc>https://bowenphys.github.io/en/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -119,25 +92,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/en/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://bowenphys.github.io/en/about/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/en/archives/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -155,7 +110,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/en/projects/</loc>
+    <loc>https://bowenphys.github.io/en/archives/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -164,7 +119,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/en/publications/</loc>
+    <loc>https://bowenphys.github.io/en/projects/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -182,7 +137,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/02/d22b78ea1490/</loc>
+    <loc>https://bowenphys.github.io/en/publications/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -200,7 +155,16 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/02/30755cba4822/</loc>
+    <loc>https://bowenphys.github.io/posts/2026/02/d22b78ea1490/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/posts/2026/01/166fb31092d5/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -218,7 +182,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/01/166fb31092d5/</loc>
+    <loc>https://bowenphys.github.io/posts/2026/02/30755cba4822/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -254,6 +218,15 @@
   </url>
   
   <url>
+    <loc>https://bowenphys.github.io/posts/2026/02/352a3fd05692/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://bowenphys.github.io/posts/2026/03/363f67552e46/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -264,15 +237,6 @@
   
   <url>
     <loc>https://bowenphys.github.io/posts/2026/02/249314c5f0e6/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/posts/2026/02/352a3fd05692/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -299,15 +263,6 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/about/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://bowenphys.github.io/archives/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -317,7 +272,25 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/categories/index-1</loc>
+    <loc>https://bowenphys.github.io/about/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/comment/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/categories/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -335,49 +308,56 @@
 
   
   <url>
-    <loc>https://bowenphys.github.io/tags/topology/</loc>
+    <loc>https://bowenphys.github.io/tags/Hexo/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/superconductivity/</loc>
+    <loc>https://bowenphys.github.io/tags/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/numerical/</loc>
+    <loc>https://bowenphys.github.io/tags/%E6%8B%93%E6%89%91%E8%B6%85%E5%AF%BC/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/workflow/</loc>
+    <loc>https://bowenphys.github.io/tags/%E7%B4%A7%E6%9D%9F%E7%BC%9A%E6%A8%A1%E5%9E%8B/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/reproducibility/</loc>
+    <loc>https://bowenphys.github.io/tags/Python/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/tensor-network/</loc>
+    <loc>https://bowenphys.github.io/tags/quantum-computing/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/benchmark/</loc>
+    <loc>https://bowenphys.github.io/tags/vqe/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/quantum-chemistry/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -405,21 +385,21 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/quantum-computing/</loc>
+    <loc>https://bowenphys.github.io/tags/DMRG/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/vqe/</loc>
+    <loc>https://bowenphys.github.io/tags/%E5%BC%A0%E9%87%8F%E7%BD%91%E7%BB%9C/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/quantum-chemistry/</loc>
+    <loc>https://bowenphys.github.io/tags/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -475,28 +455,14 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Phase-Atlas/</loc>
+    <loc>https://bowenphys.github.io/tags/%E7%9B%B8%E5%9B%BE%E8%AE%A1%E7%AE%97/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Topology/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/Reproducibility/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/Transport/</loc>
+    <loc>https://bowenphys.github.io/tags/Slurm/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -510,7 +476,28 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Benchmark/</loc>
+    <loc>https://bowenphys.github.io/tags/%E9%87%8F%E5%AD%90%E8%BE%93%E8%BF%90/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/HDF5/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/Transport/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/CUDA/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -545,27 +532,6 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/transport/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/kubo/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/hpc/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://bowenphys.github.io/tags/%E6%8F%92%E4%BB%B6/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -587,14 +553,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/DMRG/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/Error-Budget/</loc>
+    <loc>https://bowenphys.github.io/tags/%E6%95%B0%E5%80%BC%E6%94%B6%E6%95%9B/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

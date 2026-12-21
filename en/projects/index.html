@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#07080A"><meta name="description" content="凝聚态物理与计算理论研究记录"><meta name="author" content="Bowen"><title>Projects · Bowen</title><script>(function () {
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#07080A"><meta name="description" content="凝聚态物理与计算理论研究记录"><meta name="author" content="Bowen"><title>Code &amp; Tools · 张博文 Bowen</title><script>(function () {
   document.documentElement.classList.add('js-ready');
   try {
     var saved = localStorage.getItem('bowen-theme');
@@ -7,43 +7,135 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#FAFAFA' : '#07080A');
   } catch (e) {}
-})();</script><link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="stylesheet" href="/css/bowen.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Bowen | Condensed Matter Theory" type="application/atom+xml">
-</head><body class="is-en"><div class="reading-progress" id="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" id="site-header"><div class="site-header-inner"><a class="wordmark" href="/en/"><span class="wordmark-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><polygon points="8,1.5 13.8,4.85 13.8,11.15 8,14.5 2.2,11.15 2.2,4.85"></polygon><circle cx="8" cy="8" r="1.7" fill="currentColor" stroke="none"></circle></svg></span><span class="wordmark-name">Bowen</span><span class="wordmark-divider" aria-hidden="true">/</span><span class="wordmark-sub">CMT</span></a><nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="/en/research/">Research</a><a class="nav-link is-active" href="/en/projects/">Projects</a><a class="nav-link" href="/en/archives/">Notes</a><a class="nav-link" href="/en/publications/">Publications</a><a class="nav-link" href="/en/about/">About</a></nav><div class="header-actions"><button class="search-trigger" id="search-toggle" type="button" aria-label="Search (Cmd+K)" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg><span class="search-trigger-text">Search</span><kbd class="kbd-hint">⌘K</kbd></button><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme"><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a class="language-link" id="language-link" href="/projects/" data-target="/projects/" data-home="/" aria-label="Switch to Chinese">中</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon-menu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg class="icon-close" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div></header><main id="main-content"><article class="content-page"><div class="content-header"><div class="section-index-line"><span class="section-num">DOC</span><span class="section-label">OPEN TOOLCHAINS</span></div><h1>Projects</h1></div><div class="prose"><section class="lab-doc-panel is-hero">
-  <div class="lab-doc-eyebrow">Project Vault</div>
-  <h2>Research modules designed for replay, maintenance, and extension</h2>
-  <p>Core toolchains for four research directions: quantum chemistry, DFT analysis, micromagnetics simulation, and Wannier post-processing.</p>
+})();</script><link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="stylesheet" href="/css/bowen.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Bowen | Condensed Matter Theory" type="application/atom+xml">
+</head><body class="is-en"><div class="reading-progress" id="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" id="site-header"><div class="site-header-inner"><a class="wordmark" href="/en/"><span class="wordmark-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><polygon points="8,1.5 13.8,4.85 13.8,11.15 8,14.5 2.2,11.15 2.2,4.85"></polygon><circle cx="8" cy="8" r="1.7" fill="currentColor" stroke="none"></circle></svg></span><span class="wordmark-name">Bowen</span><span class="wordmark-divider" aria-hidden="true">/</span><span class="wordmark-sub">Physics</span></a><nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="/en/research/">Research</a><a class="nav-link is-active" href="/en/projects/">Projects</a><a class="nav-link" href="/en/archives/">Notes</a><a class="nav-link" href="/en/publications/">Publications</a><a class="nav-link" href="/en/about/">About</a></nav><div class="header-actions"><button class="search-trigger" id="search-toggle" type="button" aria-label="Search (Cmd+K)" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg><span class="search-trigger-text">Search</span><kbd class="kbd-hint">⌘K</kbd></button><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme"><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a class="language-link" id="language-link" href="/projects/" data-target="/projects/" data-home="/" aria-label="Switch to Chinese">中</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon-menu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg><svg class="icon-close" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></div></header><main id="main-content"><article class="content-page"><div class="content-header"><div class="section-index-line"><span class="section-num">02</span><span class="section-label">CODE &amp; TOOLS</span></div><h1>Code &amp; Tools</h1></div><div class="prose"><section class="lab-doc-panel is-hero">
+  <div class="lab-doc-eyebrow">OPEN-SOURCE CODE</div>
+  <h2>Research scripts and numerical packages</h2>
+  <p>Standalone packages extracted from daily DFT, micromagnetics, Wannier90, and cluster parameter-sweep workflows, each with minimal runnable examples.</p>
 </section>
-<section class="lab-record-card">
-  <div class="lab-doc-eyebrow">Module 01</div>
-  <h3>Quantum VQE Toolkit</h3>
-  <p>Variational Quantum Eigensolver development toolkit with multiple ansatz designs, error mitigation strategies, and optimizer interfaces. Supports Qiskit, Cirq, and PennyLane backends.</p>
-  <div class="lab-metric-line"><span>Stack</span><span>Python / Qiskit / PennyLane</span></div>
-  <div class="lab-metric-line"><span>Status</span><span>ACTIVE</span></div>
-  <div class="lab-metric-line"><span>Repo</span><span>github.com/bowenphys/qvqe-toolkit</span></div>
+<div class="project-grid">
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">01</span>
+      <span class="status-pill is-active">ACTIVE</span>
+    </div>
+    <h3>qvqe-toolkit</h3>
+    <p>VQE scripts for small-molecule ground-state energies, including particle-number-conserving ansätze, zero-noise extrapolation (ZNE), and Qiskit/PennyLane wrappers.</p>
+    <div class="project-tags">
+      <span class="tag-chip">Python</span>
+      <span class="tag-chip">Qiskit</span>
+      <span class="tag-chip">PennyLane</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v0.8.2 · MIT</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/qvqe-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">02</span>
+      <span class="status-pill is-active">ACTIVE</span>
+    </div>
+    <h3>dft-mag-analyzer</h3>
+    <p>Post-processing scripts for VASP and Quantum ESPRESSO magnetism runs: local moments, spin-resolved bands, PDOS, and exchange/DMI parameter extraction.</p>
+    <div class="project-tags">
+      <span class="tag-chip">Python</span>
+      <span class="tag-chip">ASE</span>
+      <span class="tag-chip">Pymatgen</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v1.2.0 · Apache-2.0</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/dft-mag-analyzer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">03</span>
+      <span class="status-pill is-dev">IN DEV</span>
+    </div>
+    <h3>micro-mag-solver</h3>
+    <p>LLB solver and mumax3 trajectory analyzer for tracking skyrmion guiding centers, topological charge, Hall angles, and finite-temperature stability.</p>
+    <div class="project-tags">
+      <span class="tag-chip">Python</span>
+      <span class="tag-chip">CuPy</span>
+      <span class="tag-chip">mumax3</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v0.5.4 · MIT</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/micro-mag-solver" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">04</span>
+      <span class="status-pill is-val">TESTING</span>
+    </div>
+    <h3>wannier-postproc</h3>
+    <p>Wannier90 tight-binding post-processor for computing 2D Berry curvature maps, anomalous/valley Hall conductivities, and second-harmonic generation (SHG) spectra.</p>
+    <div class="project-tags">
+      <span class="tag-chip">Julia</span>
+      <span class="tag-chip">Wannier90</span>
+      <span class="tag-chip">NumPy</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v0.6.1 · BSD-3</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/wannier-postproc" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">05</span>
+      <span class="status-pill is-active">STABLE</span>
+    </div>
+    <h3>phase-atlas-ctl</h3>
+    <p>Cluster parameter-sweep and adaptive mesh-refinement runner with Slurm checkpoint/restart support for mapping gap-closing phase boundaries.</p>
+    <div class="project-tags">
+      <span class="tag-chip">Python</span>
+      <span class="tag-chip">Slurm</span>
+      <span class="tag-chip">HDF5</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v1.0.3 · MIT</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/phase-atlas-ctl" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="project-card bento-card">
+    <div class="project-card-top">
+      <span class="direction-index">06</span>
+      <span class="status-pill is-val">TESTING</span>
+    </div>
+    <h3>kubo-cache-bench</h3>
+    <p>Velocity-operator caching benchmark for large tight-binding Kubo conductivity scans across chemical potential and broadening grids on GPUs.</p>
+    <div class="project-tags">
+      <span class="tag-chip">C++</span>
+      <span class="tag-chip">CUDA</span>
+      <span class="tag-chip">Kubo</span>
+    </div>
+    <div class="project-card-foot">
+      <span class="project-ver">v0.3.2 · MIT</span>
+      <a class="project-repo-link" href="https://github.com/bowenphys/kubo-cache-bench" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+</div>
+<section class="lab-doc-panel project-skeleton">
+  <div class="lab-doc-eyebrow">REPOSITORY LAYOUT</div>
+  <div class="skeleton-grid">
+    <div class="skeleton-item">
+      <code>README.md</code>
+      <p>Dependencies, physical unit conventions, and quick-start commands.</p>
+    </div>
+    <div class="skeleton-item">
+      <code>configs/</code>
+      <p>Sample input decks and Slurm submission templates.</p>
+    </div>
+    <div class="skeleton-item">
+      <code>scripts/</code>
+      <p>Batch runners, convergence checks, and data extraction scripts.</p>
+    </div>
+    <div class="skeleton-item">
+      <code>examples/</code>
+      <p>Small benchmark cases with reference output plots.</p>
+    </div>
+  </div>
 </section>
-<section class="lab-record-card">
-  <div class="lab-doc-eyebrow">Module 02</div>
-  <h3>DFT Magnetic Analyzer</h3>
-  <p>First-principles magnetic analysis tool with automatic parsing of VASP and Quantum ESPRESSO output files, magnetic moment analysis, and band structure visualization.</p>
-  <div class="lab-metric-line"><span>Stack</span><span>Python / ASE / Pymatgen</span></div>
-  <div class="lab-metric-line"><span>Status</span><span>ACTIVE</span></div>
-  <div class="lab-metric-line"><span>Repo</span><span>github.com/bowenphys/dft-mag-analyzer</span></div>
-</section>
-<section class="lab-record-card">
-  <div class="lab-doc-eyebrow">Module 03</div>
-  <h3>Micromagnetics Solver</h3>
-  <p>Landau-Lifshitz-Bloch equation solver with GPU acceleration and multiscale coupling. Includes skyrmion dynamics analysis and domain wall motion tracking modules.</p>
-  <div class="lab-metric-line"><span>Stack</span><span>Python / CuPy / mumax3 API</span></div>
-  <div class="lab-metric-line"><span>Status</span><span>DEVELOPING</span></div>
-  <div class="lab-metric-line"><span>Repo</span><span>github.com/bowenphys/micro-mag-solver</span></div>
-</section>
-<section class="lab-record-card">
-  <div class="lab-doc-eyebrow">Module 04</div>
-  <h3>Wannier Post-Processor</h3>
-  <p>Wannier90 post-processing toolkit for automated SHG, Berry curvature, and anomalous Hall effect calculations. Supports batch processing of TMDC materials.</p>
-  <div class="lab-metric-line"><span>Stack</span><span>Python / Wannier90 / NumPy</span></div>
-  <div class="lab-metric-line"><span>Status</span><span>VALIDATING</span></div>
-  <div class="lab-metric-line"><span>Repo</span><span>github.com/bowenphys/wannier-postproc</span></div>
-</section>
-<p><a href="/projects/">中文页面</a></p>
-</div></article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><p class="footer-signature"><span class="footer-dot" aria-hidden="true"></span><span>Bowen</span><span class="footer-sep">/</span><span class="footer-role">Condensed Matter Theory</span></p><p class="footer-affil">Eastern Institute of Technology, Ningbo × USTC</p><p class="footer-motto">Models, materials, and reproducible numerical craft.</p></div><nav class="footer-nav" aria-label="Footer navigation"><p class="footer-nav-label">INDEX</p><div class="footer-nav-links"><a href="/en/research/">Research</a><a href="/en/projects/">Projects</a><a href="/en/archives/">Notes</a><a href="/en/publications/">Publications</a><a href="/en/about/">About</a><a href="/en/cv/">CV</a></div></nav><div class="footer-connect"><p class="footer-nav-label">CONNECT</p><a class="footer-email" href="mailto:bwphys@163.com">bwphys@163.com</a><div class="footer-ext-links"><a href="https://github.com/bowenphys" target="_blank" rel="noopener">GitHub ↗</a><a href="/atom.xml">RSS ↗</a><a href="/projects/">中文版 ↗</a></div></div></div><div class="footer-bottom"><p class="footer-legal">© 2026 Bowen · Ningbo / Hefei</p><p class="footer-colophon">Set in Inter, Newsreader &amp; JetBrains Mono.</p></div></div></footer><div class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true" inert="inert"><div class="cmd-palette"><div class="cmd-palette-head"><span class="cmd-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg></span><h2 class="visually-hidden" id="search-title">Search notes</h2><label class="visually-hidden" for="search-input">Search</label><input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to a page or search notes…"><button class="cmd-close" id="search-close" type="button" aria-label="Close search"><kbd>ESC</kbd></button></div><div class="search-results" id="search-results"></div><div class="cmd-palette-footer"><div class="cmd-hints"><span><kbd>↑↓</kbd>Navigate</span><span><kbd>↵</kbd>Open</span><span><kbd>ESC</kbd>Close</span></div><span class="cmd-count" id="search-count"></span></div></div></div><div class="tactile-toast" id="tactile-toast" role="status" aria-live="polite" aria-hidden="true"><span class="toast-dot" aria-hidden="true"></span><span class="toast-text" id="tactile-toast-text"></span></div><script src="/js/bowen.js" defer></script></body></html>
+</div></article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><p class="footer-signature"><span class="footer-dot" aria-hidden="true"></span><span>Bowen Zhang</span><span class="footer-sep">/</span><span class="footer-role">Condensed Matter Physics</span></p><p class="footer-affil">Eastern Institute of Technology, Ningbo × USTC</p><p class="footer-motto">Research notes on magnetism, topology, and numerical simulations.</p></div><nav class="footer-nav" aria-label="Footer navigation"><p class="footer-nav-label">PAGES</p><div class="footer-nav-links"><a href="/en/research/">Research</a><a href="/en/projects/">Projects</a><a href="/en/archives/">Notes</a><a href="/en/publications/">Publications</a><a href="/en/about/">About</a><a href="/en/cv/">CV</a></div></nav><div class="footer-connect"><p class="footer-nav-label">CONTACT</p><a class="footer-email" href="mailto:bwphys@163.com">bwphys@163.com</a><div class="footer-ext-links"><a href="https://github.com/bowenphys" target="_blank" rel="noopener">GitHub ↗</a><a href="https://orcid.org/0009-0004-8217-3902" target="_blank" rel="noopener">ORCID ↗</a><a href="/atom.xml">RSS ↗</a></div></div></div><div class="footer-bottom"><p class="footer-legal">© 2026 Bowen Zhang · Ningbo / Hefei</p><p class="footer-colophon">Built with Hexo · Set in Inter &amp; Newsreader</p></div></div></footer><div class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true" inert="inert"><div class="cmd-palette"><div class="cmd-palette-head"><span class="cmd-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg></span><h2 class="visually-hidden" id="search-title">Search notes</h2><label class="visually-hidden" for="search-input">Search</label><input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search notes, topics, or jump to a page…"><button class="cmd-close" id="search-close" type="button" aria-label="Close search"><kbd>ESC</kbd></button></div><div class="search-results" id="search-results"></div><div class="cmd-palette-footer"><div class="cmd-hints"><span><kbd>↑↓</kbd>Navigate</span><span><kbd>↵</kbd>Open</span><span><kbd>ESC</kbd>Close</span></div><span class="cmd-count" id="search-count"></span></div></div></div><div class="tactile-toast" id="tactile-toast" role="status" aria-live="polite" aria-hidden="true"><span class="toast-dot" aria-hidden="true"></span><span class="toast-text" id="tactile-toast-text"></span></div><script id="recent-notes-data" type="application/json">[{"title":"DMRG 计算中的收敛检查与有限尺寸误差记录","url":"/posts/2026/03/a8c55b40e825/","date":"2026-03-05","snippet":"写了一个自动检查 DMRG 截断误差、能量残差和有限尺寸外推是否达标的小脚本，避免直接拿未收敛的数据画图。"},{"title":"Kubo 电导计算里的速度矩阵元缓存测试","url":"/posts/2026/03/363f67552e46/","date":"2026-03-04","snippet":"在扫描不同费米能和展宽参数时，把速度算符矩阵元缓存下来复用，实测能省掉大约三四成的重复计算和磁盘读写。"},{"title":"拓扑超导相图的自适应网格加密与批处理记录","url":"/posts/2026/03/38a13f43a5b7/","date":"2026-03-02","snippet":"把二维参数相图的均匀粗扫和相边界局部加密串成了一个自动脚本，避免把机时浪费在能隙很大的平庸区。"},{"title":"Blender 斯格明子渲染插件实战指南（海报暗底与论文白底风）","url":"/posts/2026/02/c4f5e6264421/","date":"2026-02-19","snippet":"记录自用 Blender 插件 add-sky.py 的参数设置与固定灯光流程，快速出海报深色风与期刊论文白底配图。"},{"title":"macOS 下配置 Codex 连接 Blender MCP（基于 uv）与常见排障","url":"/posts/2026/02/249314c5f0e6/","date":"2026-02-18","snippet":"记录在 macOS 与 uv 环境下让 Codex 通过 MCP 连接 Blender 的配置步骤，以及端口、PATH 和插件版本不匹配的处理办法。"}]</script><script src="/js/bowen.js" defer></script></body></html>
