@@ -8,7 +8,7 @@ lang: en
 <section class="lab-doc-panel is-hero">
   <div class="lab-doc-eyebrow">Researcher Dossier</div>
   <h2>Turning condensed matter computational theory into an executable system</h2>
-  <p>I am a <strong>PhD student in Physics jointly trained by Eastern Institute of Technology, Ningbo and the University of Science and Technology of China</strong>. This site is a research control system rather than a static profile page.</p>
+  <p>I am a <strong>PhD student in Physics jointly trained by Eastern Institute of Technology, Ningbo and the University of Science and Technology of China</strong>. This site is a research notebook rather than a static profile page.</p>
   <div class="lab-chip-cloud">
     <span>Condensed Matter</span>
     <span>Computational Theory</span>

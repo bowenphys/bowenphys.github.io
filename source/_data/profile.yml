@@ -1,0 +1,32 @@
+name: Bowen
+role_zh: 凝聚态物理理论与计算
+role_en: Condensed matter theory & computation
+institution_zh: 宁波东方理工大学与中国科学技术大学联合培养
+institution_en: Joint PhD programme, Eastern Institute of Technology, Ningbo & University of Science and Technology of China
+email: bwphys@163.com
+github: https://github.com/bowenphys
+directions:
+  - id: quantum
+    index: '01'
+    title_zh: 量子计算
+    title_en: Quantum computing
+    detail_zh: 变分算法、量子化学与可验证的数值流程。
+    detail_en: Variational algorithms, quantum chemistry, and verifiable numerical workflows.
+  - id: first-principles
+    index: '02'
+    title_zh: 第一性原理
+    title_en: First principles
+    detail_zh: 磁性材料、电子结构与强关联问题的计算研究。
+    detail_en: Computational studies of magnetic materials, electronic structure, and correlation.
+  - id: micromagnetics
+    index: '03'
+    title_zh: 微磁学
+    title_en: Micromagnetics
+    detail_zh: 自旋动力学、磁畴壁与 skyrmion 的多尺度模拟。
+    detail_en: Multiscale simulations of spin dynamics, domain walls, and skyrmions.
+  - id: wannier
+    index: '04'
+    title_zh: Wannier 后处理
+    title_en: Wannier post-processing
+    detail_zh: Berry 曲率与非线性光学响应的可复现计算。
+    detail_en: Reproducible calculations of Berry curvature and nonlinear optical response.

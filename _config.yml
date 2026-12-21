@@ -51,7 +51,7 @@ updated_option: "mtime"
 # 扩展
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: "butterfly"
+theme: "bowen"
 
 search:
   path: search.xml
