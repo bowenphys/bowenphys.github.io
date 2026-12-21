@@ -115,8 +115,8 @@ hexo.extend.tag.register("publications", function publicationsTag(args) {
 
   const counterText =
     lang === "en"
-      ? `${String(publications.length).padStart(2, "0")} PUBLICATIONS · BIBTEX INDEX`
-      : `共 ${String(publications.length).padStart(2, "0")} 条发表 · BIBTEX 索引`;
+      ? `${publications.length} PUBLICATIONS`
+      : `共 ${publications.length} 篇论文与报告`;
 
   const filterKinds = ["all", "journal", "preprint", "conference"].filter(
     (kind) => kind === "all" || counts[kind] > 0

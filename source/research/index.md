@@ -5,76 +5,119 @@ comments: false
 ---
 
 <section class="lab-doc-panel is-hero">
-  <div class="lab-doc-eyebrow">Research Map / 研究地图</div>
-  <h2>四个研究方向并行推进</h2>
-  <p>聚焦量子计算、第一性原理、微磁学与 Wannier 后处理工具开发，探索凝聚态物理的前沿问题。</p>
+  <div class="lab-doc-eyebrow">RESEARCH AREAS</div>
+  <h2>围绕二维磁性、拓扑物态与数值计算的几个课题</h2>
+  <p>研究工作主要从第一性原理电子结构计算出发，把提取出的磁交换、各向异性和紧束缚参数进一步用于微磁学动力学模拟与非线性光学响应分析，同时也关注量子化学中的变分量子算法。</p>
   <div class="lab-param-strip">
-    <span>Quantum Computing: ALGORITHM DEVELOPMENT</span>
-    <span>First-Principles: DFT STUDY</span>
-    <span>Micromagnetics: SIMULATING</span>
-    <span>Wannier Tools: DEVELOPING</span>
+    <span>01 · 量子计算与 VQE</span>
+    <span>02 · 第一性原理磁性</span>
+    <span>03 · 微磁学与斯格明子</span>
+    <span>04 · Wannier 非线性光学</span>
   </div>
 </section>
 
-<section id="sector-quantum" class="lab-record-card">
-  <div class="lab-doc-eyebrow">Sector 01 / Quantum Computing</div>
-  <h3>量子计算：量子金融与量子化学算法</h3>
-  <p>探索量子计算在金融建模与化学模拟中的应用，开发变分量子本征求解器（VQE）和量子机器学习算法。</p>
+<section id="sector-quantum" class="lab-record-card research-sector-card">
+  <div class="sector-head-row">
+    <div class="lab-doc-eyebrow">01 · QUANTUM COMPUTING</div>
+    <span class="status-pill is-active">进行中</span>
+  </div>
+  <h3>量子计算与化学模拟：浅层 VQE 与噪声缓解</h3>
+  <p>针对近期含噪量子设备（NISQ）线路深度受限的问题，测试带对称性约束的硬件高效 ansatz，评估零噪声外推（ZNE）与读出误差修正对小分子基态能量的改善程度。</p>
   <ul class="lab-protocol-list">
-    <li>量子金融：投资组合优化、风险分析的量子算法</li>
-    <li>量子化学：分子基态能量计算与反应路径模拟</li>
-    <li>量子近似优化：QAOA 在组合优化问题中的应用</li>
+    <li>分子势能面：H₂、LiH、H₂O 等小分子体系在 UCCSD 与浅层 ansatz 下的收敛对比</li>
+    <li>组合优化：QAOA 参数初值选取与收敛行为分析</li>
+    <li>误差对比：不同门噪声强度、采样次数与经典精确对角化 / DMRG 结果校对</li>
   </ul>
-  <div class="lab-metric-line"><span>当前任务</span><span>VQE 误差缓解算法开发</span></div>
-  <div class="lab-metric-line"><span>合作团队</span><span>量子计算实验室</span></div>
+  <div class="lab-metric-line"><span>近期工作</span><span>对称性约束下 ZNE 外推误差测试</span></div>
+  <div class="lab-metric-line"><span>相关代码</span><span><a href="/projects/">qvqe-toolkit ↗</a></span></div>
 </section>
 
-<section id="sector-first-principles" class="lab-record-card">
-  <div class="lab-doc-eyebrow">Sector 02 / First-Principles</div>
-  <h3>第一性原理计算：凝聚态磁性</h3>
-  <p>运用密度泛函理论（DFT）及其扩展方法，研究强关联电子体系中的磁性现象。</p>
+<section id="sector-first-principles" class="lab-record-card research-sector-card">
+  <div class="sector-head-row">
+    <div class="lab-doc-eyebrow">02 · FIRST-PRINCIPLES</div>
+    <span class="status-pill is-active">进行中</span>
+  </div>
+  <h3>第一性原理计算：二维范德华磁体与界面效应</h3>
+  <p>使用 VASP 与 Quantum ESPRESSO（结合 DFT+U 及自旋轨道耦合），研究 Fe₃GeTe₂ 等层状铁磁材料在过渡金属掺杂、应变和异质界面下的磁性调控与拓扑能带特征。</p>
   <ul class="lab-protocol-list">
-    <li>DFT+DMFT：处理强关联体系的磁性</li>
-    <li>磁性材料设计：寻找新型拓扑磁体</li>
-    <li>自旋-轨道耦合效应：Rashba 与 Dresselhaus 体系</li>
+    <li>微观磁参数：局域磁矩、海森堡交换作用、磁晶各向异性能（MAE）与界面 DMI 提取</li>
+    <li>拓扑电子态：费米面附近的节点线、外尔点与表面态分析</li>
+    <li>掺杂与应变：Mn/Co 替位掺杂及面内双轴应变对居里温度的影响</li>
   </ul>
-  <div class="lab-metric-line"><span>当前任务</span><span>拓扑磁体电子结构计算</span></div>
-  <div class="lab-metric-line"><span>计算软件</span><span>VASP / Quantum ESPRESSO</span></div>
+  <div class="lab-metric-line"><span>近期工作</span><span>Mn 掺杂 Fe₃GeTe₂ 的界面 DMI 与表面态计算</span></div>
+  <div class="lab-metric-line"><span>相关代码</span><span><a href="/projects/">dft-mag-analyzer ↗</a></span></div>
 </section>
 
-<section id="sector-micromagnetics" class="lab-record-card">
-  <div class="lab-doc-eyebrow">Sector 03 / Micromagnetics</div>
-  <h3>微磁学：自旋原子动力学</h3>
-  <p>基于 Landau-Lifshitz-Bloch (LLB) 方程模拟自旋动力学，研究磁畴壁运动和磁化反转过程。</p>
+<section id="sector-micromagnetics" class="lab-record-card research-sector-card">
+  <div class="sector-head-row">
+    <div class="lab-doc-eyebrow">03 · MICROMAGNETICS</div>
+    <span class="status-pill is-dev">模拟中</span>
+  </div>
+  <h3>微磁学模拟：磁斯格明子运动与热稳定性</h3>
+  <p>把第一性原理算出的磁参数输入 mumax3 与 LLB 求解器，在百纳米尺度模拟自旋轨道矩（SOT）驱动下磁斯格明子的横向霍尔偏转以及室温附近的湮灭过程。</p>
   <ul class="lab-protocol-list">
-    <li>磁畴壁运动：Walker breakdown 与类Walker 模式</li>
-    <li>磁skyrmion：动力学稳定性与霍尔效应</li>
-    <li>热辅助磁化反转：Arrhenius 激活与能垒计算</li>
+    <li>斯格明子霍尔效应：电流密度、阻尼系数与空间各向异性调制对霍尔角的影响</li>
+    <li>有限温度效应：引入热涨落场后 0–300 K 区间的形态演化与寿命统计</li>
+    <li>三维可视化：结合 PyVista 与自写 Blender 插件渲染自旋纹理示意图</li>
   </ul>
-  <div class="lab-metric-line"><span>当前任务</span><span>多尺度磁动力学模拟</span></div>
-  <div class="lab-metric-line"><span>仿真工具</span><span> mumax3 / OOMMF</span></div>
+  <div class="lab-metric-line"><span>近期工作</span><span>Co/Pd 多层膜温度-电流相图整理</span></div>
+  <div class="lab-metric-line"><span>相关代码</span><span><a href="/projects/">micro-mag-solver ↗</a></span></div>
 </section>
 
-<section id="sector-wannier" class="lab-record-card">
-  <div class="lab-doc-eyebrow">Sector 04 / Wannier Tools</div>
-  <h3>Wannier 后处理：非线性光学与电学</h3>
-  <p>开发基于 Wannier90 的后处理工具，计算凝聚态体系的非线性光学响应和拓扑电学性质。</p>
+<section id="sector-wannier" class="lab-record-card research-sector-card">
+  <div class="sector-head-row">
+    <div class="lab-doc-eyebrow">04 · WANNIER &amp; OPTICS</div>
+    <span class="status-pill is-val">整理中</span>
+  </div>
+  <h3>Wannier 紧束缚与非线性光学响应</h3>
+  <p>利用 Wannier90 构造高精度的最大局域化 Wannier 紧束缚哈密顿量，在稠密 k 点网格上计算非中心对称二维半导体的二次谐波产生（SHG）与谷 Berry 曲率。</p>
   <ul class="lab-protocol-list">
-    <li>二次谐波产生 (SHG)：非线性极化率计算</li>
-    <li>Berry 曲率与反常霍尔效应</li>
-    <li>量子电容与介电函数：低维材料光学性质</li>
+    <li>二阶非线性光学：单层 MoS₂ 等过渡金属硫族化合物（TMDC）的 χ⁽²⁾(2ω) 频谱计算</li>
+    <li>能谷与量子几何：K / K′ 谷相反的 Berry 曲率分布与反常/谷霍尔电导</li>
+    <li>应变响应：单轴拉伸打破三重旋转对称性后的偏振各向异性变化</li>
   </ul>
-  <div class="lab-metric-line"><span>当前任务</span><span>SHG 响应函数开发</span></div>
-  <div class="lab-metric-line"><span>代码仓库</span><span>wannier-postproc</span></div>
+  <div class="lab-metric-line"><span>近期工作</span><span>WS₂、MoSe₂、WSe₂ 批量计算与收敛复核</span></div>
+  <div class="lab-metric-line"><span>相关代码</span><span><a href="/projects/">wannier-postproc ↗</a></span></div>
 </section>
 
-## 近期里程碑
-
-| 时间 | 里程碑 | 状态 |
-| --- | --- | --- |
-| 2026 Q1 | 量子化学算法初步验证 | ✅ 完成 |
-| 2026 Q1 | 拓扑磁体 DFT 计算 | ✅ 完成 |
-| 2026 Q2 | 微磁学模拟框架搭建 | 🚧 进行中 |
-| 2026 Q2 | Wannier 后处理工具开发 | 🧪 验证中 |
-
-[English Version](/en/research/)
+<section class="lab-doc-panel">
+  <div class="lab-doc-eyebrow">近期工作进展</div>
+  <div class="milestone-table-wrap">
+    <table class="milestone-table">
+      <thead>
+        <tr>
+          <th>时间</th>
+          <th>课题内容</th>
+          <th>阶段结果</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>2026 春</code></td>
+          <td>对称性约束 VQE 与零噪声外推小分子测试</td>
+          <td>发表于 <em>Quantum Inf. Process.</em></td>
+          <td><span class="status-pill is-active">已完成</span></td>
+        </tr>
+        <tr>
+          <td><code>2026 夏</code></td>
+          <td>Mn 掺杂 Fe₃GeTe₂ 界面 DMI 与拓扑表面态计算</td>
+          <td>发表于 <em>Phys. Rev. B</em></td>
+          <td><span class="status-pill is-active">已完成</span></td>
+        </tr>
+        <tr>
+          <td><code>2026 秋</code></td>
+          <td>一维/二维拓扑超导配对模型有限尺寸标度扫描</td>
+          <td>预印本 <em>arXiv:2602.08417</em></td>
+          <td><span class="status-pill is-dev">审稿中</span></td>
+        </tr>
+        <tr>
+          <td><code>2026 冬</code></td>
+          <td>二维 TMDC 家族应变调控 SHG 后处理代码整理</td>
+          <td>开源仓库 <code>wannier-postproc</code></td>
+          <td><span class="status-pill is-val">测试中</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

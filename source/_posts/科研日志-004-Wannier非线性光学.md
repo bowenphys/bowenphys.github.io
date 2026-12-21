@@ -1,5 +1,5 @@
 ---
-title: 科研日志 004 | Wannier后处理：MoS2单层二次谐波响应
+title: 基于 Wannier90 计算单层 MoS₂ 的二次谐波谱与 Berry 曲率
 date: 2026-02-18 16:45:00
 categories:
   - Research Diary
@@ -10,9 +10,10 @@ tags:
   - berry-curvature
 abbrlink: 10008
 katex: true
+description: 从 VASP 投影 Mo d 与 S p 轨道构造 Wannier 紧束缚模型，计算单层 MoS₂ 的二次谐波（SHG）谱与谷 Berry 曲率。
 ---
 
-本周完成基于Wannier函数的非线性光学响应计算，成功获得MoS2单层的二次谐波产生（SHG）谱。
+这周把 VASP 接 Wannier90 再算二阶非线性光学极化率 $\chi^{(2)}(2\omega)$ 的整套脚本跑通了，先拿研究最成熟的单层 MoS₂ 做了基准核对。
 
 ## 理论背景
 

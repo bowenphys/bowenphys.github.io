@@ -5,10 +5,6 @@ comments: false
 lang: en
 ---
 
-This list is generated from a single BibTeX source.
-
-The entries below are placeholder examples for layout and link testing; they are not verified publication claims. Replace `data/publications.bib` with confirmed records before publishing.
+<p class="page-lead-note">Peer-reviewed journal articles, arXiv preprints, and conference papers. Filter by category or expand any entry to copy its BibTeX citation.</p>
 
 {% publications lang:en %}
-
-[中文页面](/publications/)

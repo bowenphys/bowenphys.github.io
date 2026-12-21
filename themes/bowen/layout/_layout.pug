@@ -26,7 +26,7 @@ html(lang=language data-theme=defaultTheme)
     meta(name='theme-color' content=defaultTheme === 'light' ? '#FAFAFA' : '#07080A')
     meta(name='description' content=page.description || config.description)
     meta(name='author' content=config.author)
-    title= page.title && page.title !== 'Bowen' ? `${page.title} · Bowen` : (isEnglish ? 'Bowen · Condensed Matter Theory' : 'Bowen · 凝聚态物理理论')
+    title= page.title && page.title !== 'Bowen' ? `${page.title} · 张博文 Bowen` : (isEnglish ? 'Bowen Zhang · Condensed Matter Physics' : '张博文 Bowen · 凝聚态物理')
     script.
       (function () {
         document.documentElement.classList.add('js-ready');
@@ -41,7 +41,7 @@ html(lang=language data-theme=defaultTheme)
     link(rel='icon' href=url_for(theme.favicon || '/favicon.ico'))
     link(rel='preconnect' href='https://fonts.googleapis.com')
     link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='anonymous')
-    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap')
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap')
     link(rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css')
     link(rel='stylesheet' href=url_for('/css/bowen.css'))
     if hasMermaid
@@ -51,7 +51,7 @@ html(lang=language data-theme=defaultTheme)
   body(class=isEnglish ? 'is-en' : 'is-zh')
     .reading-progress#reading-progress(aria-hidden='true')
       .reading-progress-bar#reading-progress-bar
-    a.skip-link(href='#main-content')= isEnglish ? 'Skip to content' : '跳到正文'
+    a.skip-link(href='#main-content')= isEnglish ? 'Skip to content' : '跳至正文'
     header.site-header#site-header
       .site-header-inner
         a.wordmark(href=url_for(isEnglish ? '/en/' : '/'))
@@ -61,7 +61,7 @@ html(lang=language data-theme=defaultTheme)
               circle(cx='8' cy='8' r='1.7' fill='currentColor' stroke='none')
           span.wordmark-name Bowen
           span.wordmark-divider(aria-hidden='true') /
-          span.wordmark-sub= isEnglish ? 'CMT' : '理论物理'
+          span.wordmark-sub= isEnglish ? 'Physics' : '凝聚态物理'
         nav.site-nav(aria-label=isEnglish ? 'Main navigation' : '主导航')
           each item in navItems
             a.nav-link(href=url_for(item.path) class=isNavActive(item.path) ? 'is-active' : '')= item.label
@@ -98,27 +98,27 @@ html(lang=language data-theme=defaultTheme)
           .footer-brand
             p.footer-signature
               span.footer-dot(aria-hidden='true')
-              span Bowen
+              span= isEnglish ? 'Bowen Zhang' : '张博文 · Bowen'
               span.footer-sep /
-              span.footer-role= isEnglish ? 'Condensed Matter Theory' : '凝聚态物理理论与计算'
+              span.footer-role= isEnglish ? 'Condensed Matter Physics' : '凝聚态理论与计算物理'
             p.footer-affil= isEnglish ? 'Eastern Institute of Technology, Ningbo × USTC' : '宁波东方理工大学 × 中国科学技术大学'
-            p.footer-motto= isEnglish ? 'Models, materials, and reproducible numerical craft.' : '以微观模型、第一性原理与可复现计算理解物质。'
+            p.footer-motto= isEnglish ? 'Research notes on magnetism, topology, and numerical simulations.' : '记录二维磁性、拓扑物态与日常数值计算笔记。'
           nav.footer-nav(aria-label=isEnglish ? 'Footer navigation' : '页脚导航')
-            p.footer-nav-label= isEnglish ? 'INDEX' : '索引'
+            p.footer-nav-label= isEnglish ? 'PAGES' : '导航'
             .footer-nav-links
               each item in navItems
                 a(href=url_for(item.path))= item.label
               a(href=url_for(isEnglish ? '/en/cv/' : '/cv/'))= isEnglish ? 'CV' : '简历'
           .footer-connect
-            p.footer-nav-label= isEnglish ? 'CONNECT' : '联系'
+            p.footer-nav-label= isEnglish ? 'CONTACT' : '联系'
             a.footer-email(href=`mailto:${profile.email || 'bwphys@163.com'}`)= profile.email || 'bwphys@163.com'
             .footer-ext-links
               a(href=profile.github || 'https://github.com/bowenphys' target='_blank' rel='noopener') GitHub ↗
+              a(href=profile.orcid || 'https://orcid.org/0009-0004-8217-3902' target='_blank' rel='noopener') ORCID ↗
               a(href=url_for('/atom.xml')) RSS ↗
-              a(href=url_for(languagePath))= isEnglish ? '中文版 ↗' : 'English ↗'
         .footer-bottom
-          p.footer-legal © #{new Date().getFullYear()} Bowen · #{isEnglish ? 'Ningbo / Hefei' : '宁波 / 合肥'}
-          p.footer-colophon= isEnglish ? 'Set in Inter, Newsreader & JetBrains Mono.' : 'Inter · Newsreader · JetBrains Mono'
+          p.footer-legal © #{new Date().getFullYear()} Bowen Zhang · #{isEnglish ? 'Ningbo / Hefei' : '宁波 / 合肥'}
+          p.footer-colophon= isEnglish ? 'Built with Hexo · Set in Inter & Newsreader' : '基于 Hexo 构建'
     .search-panel#search-panel(role='dialog' aria-modal='true' aria-labelledby='search-title' aria-hidden='true' inert='inert')
       .cmd-palette
         .cmd-palette-head
@@ -126,9 +126,9 @@ html(lang=language data-theme=defaultTheme)
             svg(width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round')
               circle(cx='11' cy='11' r='7')
               line(x1='20' y1='20' x2='16.2' y2='16.2')
-          h2.visually-hidden#search-title= isEnglish ? 'Search notes' : '搜索笔记'
+          h2.visually-hidden#search-title= isEnglish ? 'Search notes' : '站内搜索'
           label.visually-hidden(for='search-input')= isEnglish ? 'Search' : '搜索'
-          input#search-input(type='search' autocomplete='off' spellcheck='false' placeholder=isEnglish ? 'Jump to a page or search notes…' : '跳转页面或搜索笔记关键词…')
+          input#search-input(type='search' autocomplete='off' spellcheck='false' placeholder=isEnglish ? 'Search notes, topics, or jump to a page…' : '搜索笔记标题、关键词（如 VQE、MoS2、skyrmion）…')
           button.cmd-close#search-close(type='button' aria-label=isEnglish ? 'Close search' : '关闭搜索')
             kbd ESC
         .search-results#search-results
@@ -147,4 +147,7 @@ html(lang=language data-theme=defaultTheme)
     .tactile-toast#tactile-toast(role='status' aria-live='polite' aria-hidden='true')
       span.toast-dot(aria-hidden='true')
       span.toast-text#tactile-toast-text
+    - var recentPostItems = (site.posts ? site.posts.sort('date', -1) : []).toArray ? site.posts.sort('date', -1).toArray().slice(0, 5) : []
+    - var recentData = recentPostItems.map(function (p) { return { title: p.title || '', url: url_for(p.path), date: date(p.date, 'YYYY-MM-DD'), snippet: p.description || '' }; })
+    script#recent-notes-data(type='application/json') !{JSON.stringify(recentData).replace(/</g, '\\u003c')}
     script(src=url_for('/js/bowen.js') defer)

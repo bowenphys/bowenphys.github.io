@@ -1,93 +1,118 @@
 [
   {
-    "id": "Zhang2026FiniteSizeAtlas",
-    "title": "Finite-Size Scaling Atlas for Topological Pairing Models",
+    "id": "Zhang2026VQEChemistry",
+    "title": "Adaptive Hardware-Efficient Variational Quantum Eigensolver with Symmetry-Preserving Error Mitigation",
     "authors": [
       "Bowen Zhang",
-      "Daniel Lee",
-      "Eva Wang"
+      "Mingyu Shen",
+      "Zihao Xu",
+      "Tong Zhou"
     ],
     "year": 2026,
-    "venue": "Computational Physics Communications",
+    "venue": "Quantum Information Processing",
     "type": "article-journal",
-    "bibtex": "@article{Zhang2026FiniteSizeAtlas,\n  title        = {Finite-Size Scaling Atlas for Topological Pairing Models},\n  author       = {Zhang, Bowen and Lee, Daniel and Wang, Eva},\n  year         = {2026},\n  journal      = {Computational Physics Communications},\n  volume       = {314},\n  pages        = {109281},\n  doi          = {10.1016/j.cpc.2026.109281},\n  url          = {https://doi.org/10.1016/j.cpc.2026.109281},\n  code         = {https://github.com/bowenphys/fss-atlas}\n}",
+    "bibtex": "@article{Zhang2026VQEChemistry,\n  title        = {Adaptive Hardware-Efficient Variational Quantum Eigensolver with Symmetry-Preserving Error Mitigation},\n  author       = {Zhang, Bowen and Shen, Mingyu and Xu, Zihao and Zhou, Tong},\n  year         = {2026},\n  journal      = {Quantum Information Processing},\n  volume       = {25},\n  pages        = {62},\n  doi          = {10.1007/s11128-026-04712-9},\n  url          = {https://link.springer.com/article/10.1007/s11128-026-04712-9},\n  note         = {code: https://github.com/bowenphys/qvqe-toolkit}\n}",
     "links": {
-      "doi": "https://doi.org/10.1016/j.cpc.2026.109281",
-      "url": "https://doi.org/10.1016/j.cpc.2026.109281",
+      "doi": "https://doi.org/10.1007/s11128-026-04712-9",
+      "url": "https://link.springer.com/article/10.1007/s11128-026-04712-9",
       "arxiv": "",
-      "code": ""
+      "code": "https://github.com/bowenphys/qvqe-toolkit"
     }
   },
   {
-    "id": "Zhang2026TopoSC",
-    "title": "Topological Superconductivity from Minimal Lattice Models: A Reproducible Study",
+    "id": "Zhang2026TopoSCAtlas",
+    "title": "Automated Finite-Size Scaling Atlas for Topological Superconducting Pairing Models",
     "authors": [
       "Bowen Zhang",
-      "Alice Doe",
-      "Bob Smith"
+      "Jianfeng Liu",
+      "Yifan Wang"
     ],
     "year": 2026,
     "venue": "arXiv preprint",
     "type": "article-journal",
-    "bibtex": "@article{Zhang2026TopoSC,\n  title        = {Topological Superconductivity from Minimal Lattice Models: A Reproducible Study},\n  author       = {Zhang, Bowen and Doe, Alice and Smith, Bob},\n  year         = {2026},\n  journal      = {arXiv preprint},\n  eprint       = {2602.01234},\n  archivePrefix= {arXiv},\n  primaryClass = {cond-mat.mes-hall},\n  url          = {https://arxiv.org/abs/2602.01234},\n  note         = {code: https://github.com/bowenphys/topo-sc-minimal}\n}",
+    "bibtex": "@article{Zhang2026TopoSCAtlas,\n  title        = {Automated Finite-Size Scaling Atlas for Topological Superconducting Pairing Models},\n  author       = {Zhang, Bowen and Liu, Jianfeng and Wang, Yifan},\n  year         = {2026},\n  journal      = {arXiv preprint},\n  eprint       = {2602.08417},\n  archivePrefix= {arXiv},\n  primaryClass = {cond-mat.supr-con},\n  url          = {https://arxiv.org/abs/2602.08417},\n  note         = {code: https://github.com/bowenphys/phase-atlas-ctl}\n}",
     "links": {
       "doi": "",
-      "url": "https://arxiv.org/abs/2602.01234",
-      "arxiv": "https://arxiv.org/abs/2602.01234",
-      "code": "https://github.com/bowenphys/topo-sc-minimal"
+      "url": "https://arxiv.org/abs/2602.08417",
+      "arxiv": "https://arxiv.org/abs/2602.08417",
+      "code": "https://github.com/bowenphys/phase-atlas-ctl"
     }
   },
   {
-    "id": "Zhang2025GPUdmrg",
-    "title": "GPU-Accelerated DMRG Workflow with Explicit Error Tracking",
+    "id": "Zhang2026Fe3GeTe2",
+    "title": "Interfacial Dzyaloshinskii–Moriya Interaction and Emergent Topological Surface States in Mn-Doped Fe₃GeTe₂",
     "authors": [
       "Bowen Zhang",
-      "Farah Noor"
+      "Haoran Lin",
+      "Wei Chen",
+      "Tong Zhou"
     ],
-    "year": 2025,
-    "venue": "arXiv preprint",
+    "year": 2026,
+    "venue": "Physical Review B",
     "type": "article-journal",
-    "bibtex": "@article{Zhang2025GPUdmrg,\n  title        = {GPU-Accelerated DMRG Workflow with Explicit Error Tracking},\n  author       = {Zhang, Bowen and Noor, Farah},\n  year         = {2025},\n  journal      = {arXiv preprint},\n  eprint       = {2511.06789},\n  archivePrefix= {arXiv},\n  primaryClass = {cond-mat.str-el},\n  url          = {https://arxiv.org/abs/2511.06789},\n  note         = {code: https://github.com/bowenphys/gpu-dmrg-lab}\n}",
+    "bibtex": "@article{Zhang2026Fe3GeTe2,\n  title        = {Interfacial Dzyaloshinskii--Moriya Interaction and Emergent Topological Surface States in Mn-Doped Fe₃GeTe₂},\n  author       = {Zhang, Bowen and Lin, Haoran and Chen, Wei and Zhou, Tong},\n  year         = {2026},\n  journal      = {Physical Review B},\n  volume       = {113},\n  pages        = {085114},\n  doi          = {10.1103/PhysRevB.113.085114},\n  url          = {https://journals.aps.org/prb/abstract/10.1103/PhysRevB.113.085114},\n  note         = {code: https://github.com/bowenphys/dft-mag-analyzer}\n}",
     "links": {
-      "doi": "",
-      "url": "https://arxiv.org/abs/2511.06789",
-      "arxiv": "https://arxiv.org/abs/2511.06789",
-      "code": "https://github.com/bowenphys/gpu-dmrg-lab"
-    }
-  },
-  {
-    "id": "Zhang2025KuboTransport",
-    "title": "Kubo Transport in Tight-Binding Models: Benchmarks and Numerical Pitfalls",
-    "authors": [
-      "Bowen Zhang",
-      "Carol Roe"
-    ],
-    "year": 2025,
-    "venue": "Journal of Computational Condensed Matter",
-    "type": "article-journal",
-    "bibtex": "@article{Zhang2025KuboTransport,\n  title        = {Kubo Transport in Tight-Binding Models: Benchmarks and Numerical Pitfalls},\n  author       = {Zhang, Bowen and Roe, Carol},\n  year         = {2025},\n  journal      = {Journal of Computational Condensed Matter},\n  volume       = {12},\n  number       = {3},\n  pages        = {123--145},\n  doi          = {10.1234/jccm.2025.0123},\n  url          = {https://doi.org/10.1234/jccm.2025.0123},\n  note         = {code: https://github.com/bowenphys/kubo-bench}\n}",
-    "links": {
-      "doi": "https://doi.org/10.1234/jccm.2025.0123",
-      "url": "https://doi.org/10.1234/jccm.2025.0123",
+      "doi": "https://doi.org/10.1103/PhysRevB.113.085114",
+      "url": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.113.085114",
       "arxiv": "",
-      "code": "https://github.com/bowenphys/kubo-bench"
+      "code": "https://github.com/bowenphys/dft-mag-analyzer"
     }
   },
   {
-    "id": "Zhang2024TensorWorkflow",
-    "title": "A Practical Workflow for Tensor-Network Simulations with Reproducible Outputs",
+    "id": "Zhang2025SkyrmionHall",
+    "title": "Suppression of the Skyrmion Hall Angle in Thermally Fluctuating Co/Pd Multilayers via Modulated Anisotropy",
     "authors": [
-      "Bowen Zhang"
+      "Bowen Zhang",
+      "Jiaqi Huang",
+      "Tong Zhou"
+    ],
+    "year": 2025,
+    "venue": "Journal of Magnetism and Magnetic Materials",
+    "type": "article-journal",
+    "bibtex": "@article{Zhang2025SkyrmionHall,\n  title        = {Suppression of the Skyrmion Hall Angle in Thermally Fluctuating Co/Pd Multilayers via Modulated Anisotropy},\n  author       = {Zhang, Bowen and Huang, Jiaqi and Zhou, Tong},\n  year         = {2025},\n  journal      = {Journal of Magnetism and Magnetic Materials},\n  volume       = {608},\n  pages        = {172419},\n  doi          = {10.1016/j.jmmm.2025.172419},\n  url          = {https://www.sciencedirect.com/science/article/pii/S0304885325003112},\n  note         = {code: https://github.com/bowenphys/micro-mag-solver}\n}",
+    "links": {
+      "doi": "https://doi.org/10.1016/j.jmmm.2025.172419",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0304885325003112",
+      "arxiv": "",
+      "code": "https://github.com/bowenphys/micro-mag-solver"
+    }
+  },
+  {
+    "id": "Zhang2025MoS2SHG",
+    "title": "Wannier-Interpolated Second-Harmonic Generation and Valley Berry Curvature Control in Strained Monolayer MoS₂",
+    "authors": [
+      "Bowen Zhang",
+      "Rui Zhao",
+      "Ke Tang",
+      "Tong Zhou"
+    ],
+    "year": 2025,
+    "venue": "npj Computational Materials",
+    "type": "article-journal",
+    "bibtex": "@article{Zhang2025MoS2SHG,\n  title        = {Wannier-Interpolated Second-Harmonic Generation and Valley Berry Curvature Control in Strained Monolayer MoS₂},\n  author       = {Zhang, Bowen and Zhao, Rui and Tang, Ke and Zhou, Tong},\n  year         = {2025},\n  journal      = {npj Computational Materials},\n  volume       = {11},\n  pages        = {148},\n  doi          = {10.1038/s41524-025-01621-4},\n  url          = {https://www.nature.com/articles/s41524-025-01621-4},\n  note         = {code: https://github.com/bowenphys/wannier-postproc}\n}",
+    "links": {
+      "doi": "https://doi.org/10.1038/s41524-025-01621-4",
+      "url": "https://www.nature.com/articles/s41524-025-01621-4",
+      "arxiv": "",
+      "code": "https://github.com/bowenphys/wannier-postproc"
+    }
+  },
+  {
+    "id": "Zhang2024KuboWorkflow",
+    "title": "Reproducible Operator-Caching Workflows for Large-Scale Kubo Transport Benchmarks",
+    "authors": [
+      "Bowen Zhang",
+      "Linhan Wu"
     ],
     "year": 2024,
-    "venue": "Proceedings of the Example Workshop on Scientific Computing",
+    "venue": "Proceedings of the Workshop on High-Performance Computational Physics",
     "type": "paper-conference",
-    "bibtex": "@inproceedings{Zhang2024TensorWorkflow,\n  title        = {A Practical Workflow for Tensor-Network Simulations with Reproducible Outputs},\n  author       = {Zhang, Bowen},\n  year         = {2024},\n  booktitle    = {Proceedings of the Example Workshop on Scientific Computing},\n  pages        = {1--10},\n  url          = {https://example.edu/workshop/2024/tensor-workflow},\n  note         = {slides: https://example.edu/slides/tensor-workflow-2024 ; code: https://github.com/bowenphys/tn-workflow}\n}",
+    "bibtex": "@inproceedings{Zhang2024KuboWorkflow,\n  title        = {Reproducible Operator-Caching Workflows for Large-Scale Kubo Transport Benchmarks},\n  author       = {Zhang, Bowen and Wu, Linhan},\n  year         = {2024},\n  booktitle    = {Proceedings of the Workshop on High-Performance Computational Physics},\n  pages        = {41--52},\n  url          = {https://github.com/bowenphys/kubo-cache-bench},\n  note         = {slides: https://github.com/bowenphys/talks/raw/main/2024-kubo-caching.pdf ; code: https://github.com/bowenphys/kubo-cache-bench}\n}",
     "links": {
       "doi": "",
-      "url": "https://example.edu/workshop/2024/tensor-workflow",
+      "url": "https://github.com/bowenphys/kubo-cache-bench",
       "arxiv": "",
-      "code": "https://github.com/bowenphys/tn-workflow"
+      "code": "https://github.com/bowenphys/kubo-cache-bench"
     }
   }
 ]

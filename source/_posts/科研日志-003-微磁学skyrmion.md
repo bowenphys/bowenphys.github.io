@@ -1,5 +1,5 @@
 ---
-title: 科研日志 003 | 微磁学模拟：磁skyrmion的霍尔效应
+title: mumax3 模拟 Co/Pd 多层膜中的磁斯格明子霍尔效应
 date: 2026-02-05 09:15:00
 categories:
   - Research Diary
@@ -9,9 +9,10 @@ tags:
   - spin-dynamics
 abbrlink: 10007
 katex: true
+description: 在 mumax3 中模拟 Co/Pd 多层膜电流驱动斯格明子运动，记录霍尔偏转角拟合与 0–300 K 热涨落寿命。
 ---
 
-本周开始微磁学模拟工作，研究磁性skyrmion（磁斯格明子）的动力学行为，特别是其独特的霍尔效应。
+这周开始在 GPU 上跑 Co/Pd 多层膜的微磁学模拟，主要看自旋电流驱动下单个 Néel 型斯格明子的横向偏转轨迹以及加温度场之后的稳定性。
 
 ## 理论背景
 

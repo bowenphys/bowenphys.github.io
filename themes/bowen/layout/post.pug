@@ -16,10 +16,11 @@ block content
     article.content-page.post-page
       .content-header.post-header
         nav.post-breadcrumb(aria-label=en ? 'Breadcrumb' : '路径导航')
-          a(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Field Notes' : '科研笔记'
+          a(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Notes' : '笔记归档'
           if primaryCat
+            - var primaryCatName = !en && primaryCat.name === 'Research Diary' ? '科研记录' : !en && primaryCat.name === 'Project Notes' ? '工具与工程' : primaryCat.name
             span.bc-sep /
-            a(href=url_for(primaryCat.path))= primaryCat.name
+            a(href=url_for(primaryCat.path))= primaryCatName
         h1= page.title
         .post-meta
           span.meta-item

@@ -1,5 +1,5 @@
 ---
-title: 项目纪要 004 | Codex 连接 Blender MCP（macOS + uv）安装与排障
+title: macOS 下配置 Codex 连接 Blender MCP（基于 uv）与常见排障
 date: 2026-02-18 23:30:00
 categories:
   - Project Notes
@@ -9,6 +9,7 @@ tags:
   - codex
   - uv
 abbrlink: 10005
+description: 记录在 macOS 与 uv 环境下让 Codex 通过 MCP 连接 Blender 的配置步骤，以及端口、PATH 和插件版本不匹配的处理办法。
 ---
 
 本文记录一次“在 macOS 上让 Codex（就是现在这个）通过 MCP 连接 Blender”的最小正确配置与排障要点。本文以仓库 [`ahujasid/blender-mcp`](https://github.com/ahujasid/blender-mcp) 为准。

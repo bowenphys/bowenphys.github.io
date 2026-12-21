@@ -7,26 +7,31 @@ block content
     article.content-page.archive-page
       .content-header
         .section-index-line
-          span.section-num ARC
-          span.section-label= en ? 'FIELD NOTES' : '归档索引'
-        h1= en ? 'Field notes' : '科研笔记'
+          span.section-num 04
+          span.section-label= en ? 'NOTES ARCHIVE' : '全部笔记'
+        h1= en ? 'Notes & logs' : '笔记归档'
         p.page-intro= en ? `Page ${page.current} of ${page.total}.` : `第 ${page.current} / ${page.total} 页。`
       .archive-ledger
         each post, idx in items
           - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
+          - var catZh = cat === 'Research Diary' ? '科研记录' : cat === 'Project Notes' ? '工具与工程' : cat
           a.archive-row(href=url_for(post.path))
             time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
             .archive-main
               span.archive-title= post.title
               if cat
-                span.note-cat= cat
+                span.note-cat= en ? cat : catZh
             span.archive-arrow(aria-hidden='true') ↗
       if page.total && page.total > 1
         nav.archive-pagination(aria-label=en ? 'Archive pages' : '归档分页')
           if page.prev_link
             a.pub-pill(href=url_for(page.prev_link))= en ? '← Newer' : '← 更新'
+          else
+            span
           span.pagination-status= `${page.current} / ${page.total}`
           if page.next_link
             a.pub-pill(href=url_for(page.next_link))= en ? 'Older →' : '更早 →'
+          else
+            span
   else
     include home.pug

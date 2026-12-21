@@ -3,57 +3,63 @@
 - var postQuery = page.posts || site.posts.sort('date', -1)
 - var posts = postQuery.toArray ? postQuery.toArray().slice(0, 5) : postQuery
 - var totalPosts = site.posts ? (site.posts.length || (site.posts.toArray ? site.posts.toArray().length : 0)) : posts.length
-- var totalPubs = Array.isArray(site.data.publications) ? site.data.publications.length : 0
+- var pubs = Array.isArray(site.data.publications) ? site.data.publications : []
+- var totalPubs = pubs.length
+- var featuredPubs = pubs.slice().sort(function (a, b) { return (Number(b.year) || 0) - (Number(a.year) || 0); }).slice(0, 3)
 - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
-- var tagMap = { quantum: ['VQE', 'QAOA', 'Quantum Chemistry'], 'first-principles': ['DFT+DMFT', 'VASP', 'Topological Magnets'], micromagnetics: ['LLB Dynamics', 'Skyrmions', 'mumax3'], wannier: ['Wannier90', 'SHG', 'Berry Curvature'] }
-- var shortSector = { quantum: en ? 'Quantum' : '量子计算', 'first-principles': en ? 'DFT / Mag' : '第一性原理', micromagnetics: en ? 'Skyrmions' : '微磁学', wannier: en ? 'Wannier' : 'Wannier' }
+- var tagMap = { quantum: ['VQE', '误差缓解', '量子化学'], 'first-principles': ['DFT+U', 'Fe₃GeTe₂', '界面 DMI'], micromagnetics: ['LLB 方程', '斯格明子', 'mumax3'], wannier: ['Wannier90', '二次谐波 SHG', 'Berry 曲率'] }
+- var tagMapEn = { quantum: ['VQE', 'Error Mitigation', 'Quantum Chemistry'], 'first-principles': ['DFT+U', 'Fe₃GeTe₂', 'Interfacial DMI'], micromagnetics: ['LLB Dynamics', 'Skyrmions', 'mumax3'], wannier: ['Wannier90', 'SHG', 'Berry Curvature'] }
+- var shortSector = { quantum: en ? 'Quantum' : '量子计算', 'first-principles': en ? 'First Principles' : '第一性原理', micromagnetics: en ? 'Micromagnetics' : '微磁学', wannier: en ? 'Wannier90' : 'Wannier 后处理' }
 section.home-hero
   .hero-ledger
-    span.ledger-left= en ? 'MONOGRAPH · CONDENSED MATTER THEORY & COMPUTATION' : 'MONOGRAPH · 凝聚态物理理论与计算'
-    span.ledger-right= en ? 'NINGBO · HEFEI  /  EIT × USTC' : '宁波 · 合肥  /  EIT × USTC'
+    span.ledger-left= en ? 'CONDENSED MATTER THEORY & COMPUTATION' : '凝聚态理论与计算物理'
+    span.ledger-right= en ? 'EIT NINGBO × USTC' : '宁波东方理工大学 × 中国科学技术大学'
   .hero-grid
     .hero-copy
       .hero-identity(data-reveal style='--delay: 0ms')
         span.status-dot(aria-hidden='true')
-        span.identity-name Bowen
+        span.identity-name= en ? 'Bowen Zhang' : '张博文 · Bowen Zhang'
         span.identity-sep /
-        span.identity-role= en ? 'Condensed Matter Theory & Computation' : '凝聚态物理理论与计算'
-      h1.hero-title(data-reveal style='--delay: 60ms')
+        span.identity-role= en ? 'PhD Candidate in Physics' : '物理学博士研究生'
+      h1.hero-title(data-reveal style='--delay: 40ms')
         if en
-          | Understanding matter
+          | Magnetism, topology,
           br
-          | through 
-          em models &amp; computation.
+          | and 
+          em numerical simulation.
         else
-          | 从微观哈密顿量，
+          | 关注二维磁性、拓扑物态
           br
-          | 理解物质的秩序与涌现。
-      p.hero-institution(data-reveal style='--delay: 120ms')= en ? 'Joint PhD candidate at Eastern Institute of Technology, Ningbo & University of Science and Technology of China. Investigating quantum algorithms, magnetism, spin textures, and nonlinear optics.' : '宁波东方理工大学与中国科学技术大学联合培养博士研究生。研究围绕量子计算、强关联磁性、拓扑自旋织构与非线性光学响应展开。'
-      .home-actions(data-reveal style='--delay: 180ms')
+          | 与
+          em 数值计算方法。
+      p.hero-institution(data-reveal style='--delay: 80ms')= en ? 'Joint PhD student at Eastern Institute of Technology, Ningbo and USTC. Working on first-principles electronic structure, magnetic skyrmion dynamics, Wannier tight-binding optics, and variational quantum algorithms.' : '宁波东方理工大学与中国科学技术大学联合培养博士生（导师：周通教授）。日常主要做第一性原理电子结构、磁斯格明子微磁模拟、Wannier 紧束缚非线性光学与变分量子算法。'
+      .home-actions(data-reveal style='--delay: 120ms')
         a.button.button-primary(href=url_for(en ? '/en/research/' : '/research/'))
-          span= en ? 'Explore research' : '进入研究版图'
+          span= en ? 'Research areas' : '研究方向'
           span.btn-arrow(aria-hidden='true') →
-        a.button.button-secondary(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Field notes' : '科研笔记'
-        a.text-link(href=url_for(en ? '/en/publications/' : '/publications/'))
-          = en ? 'Publications' : '学术论文'
+        a.button.button-secondary(href=url_for(en ? '/en/publications/' : '/publications/'))= en ? 'Publications' : '发表论文'
+        a.text-link(href=url_for(en ? '/en/archives/' : '/archives/'))
+          = en ? 'Notes & logs' : '平时笔记'
           span(aria-hidden='true') ↗
       if directions.length
-        .hero-sector-strip(data-reveal style='--delay: 240ms' aria-label=en ? 'Research sectors' : '研究方向快捷索引')
+        .hero-sector-strip(data-reveal style='--delay: 160ms' aria-label=en ? 'Research areas' : '研究方向快捷入口')
           each direction in directions
             a.sector-index-link(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id))
               span.sector-num= direction.index
               span.sector-lbl= shortSector[direction.id] || (en ? direction.title_en : direction.title_zh)
-    .hero-instrument(data-reveal style='--delay: 140ms' aria-label=en ? 'Interactive topological field canvas' : '交互式拓扑物理场画布')
+    .hero-instrument(data-reveal style='--delay: 100ms' aria-label=en ? 'Interactive physics field visualization' : '交互式物理场示意图')
       .instrument-bar
         span.instrument-title#instrument-title FIG. 01 · S(r) SKYRMION
-        .mode-switch(role='tablist' aria-label=en ? 'Field visualization mode' : '物理场模式切换')
+        .mode-switch(role='tablist' aria-label=en ? 'Visualization mode' : '图像切换')
           button.mode-tab.is-active(type='button' role='tab' aria-selected='true' data-mode='skyrmion')
             span S(r)
           button.mode-tab(type='button' role='tab' aria-selected='false' data-mode='berry')
             span Ω(k)
+          button.mode-tab(type='button' role='tab' aria-selected='false' data-mode='band')
+            span E(k)
       .canvas-stage#canvas-stage
         canvas#skyrmion-canvas(aria-hidden='true')
-        .canvas-hint#canvas-hint= en ? 'Move to steer · Click to pulse' : '移动扰动 · 点击激发'
+        .canvas-hint#canvas-hint= en ? 'Move cursor · Click to perturb' : '移动鼠标调节 · 点击切换相位'
       .instrument-footer
         .telemetry-cell
           span.t-label#field-q-label Q
@@ -62,75 +68,113 @@ section.home-hero
           span.t-label#field-p-label γ
           span.t-val#field-p-value 0.28π
         .telemetry-cell.telemetry-coords
-          span.t-label r/a
+          span.t-label#field-r-label r/a
           span.t-val#field-coords (0.00, 0.00)
+
 section.home-section.home-research(aria-labelledby='research-heading')
   .section-heading(data-reveal)
     .section-index-line
       span.section-num 01
-      span.section-label= en ? 'RESEARCH ARCHITECTURE' : '研究方向'
+      span.section-label= en ? 'RESEARCH' : '研究内容'
     .section-heading-row
-      h2#research-heading= en ? 'Four ways into the same question.' : '从四个方向，靠近同一个问题。'
+      h2#research-heading= en ? 'Current research areas' : '目前在做的几个方向'
       a.text-link(href=url_for(en ? '/en/research/' : '/research/'))
-        = en ? 'Research map' : '查看研究地图'
+        = en ? 'Details' : '详细介绍'
         span(aria-hidden='true') ↗
   .direction-grid
     each direction, idx in directions
-      - var tags = tagMap[direction.id] || []
-      a.direction-item.bento-card(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id) data-reveal style=`--delay: ${idx * 65}ms`)
+      - var tags = (en ? tagMapEn[direction.id] : tagMap[direction.id]) || []
+      a.direction-item.bento-card(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id) data-reveal style=`--delay: ${idx * 45}ms`)
         .direction-top
           span.direction-index= direction.index
           span.direction-arrow(aria-hidden='true') ↗
         .direction-schematic(aria-hidden='true')
           if direction.id === 'quantum'
-            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
-              line(x1='8' y1='18' x2='172' y2='18' stroke-opacity='0.35')
-              line(x1='8' y1='34' x2='172' y2='34' stroke-opacity='0.35')
-              line(x1='8' y1='50' x2='172' y2='50' stroke-opacity='0.35')
-              rect(x='30' y='9' width='18' height='18' rx='2' stroke='var(--accent)' fill='var(--accent-soft)')
-              rect(x='78' y='25' width='18' height='18' rx='2' stroke='currentColor' stroke-opacity='0.6' fill='var(--bg-elevated)')
-              rect(x='128' y='41' width='18' height='18' rx='2' stroke='var(--accent)' fill='var(--accent-soft)')
-              line(x1='58' y1='18' x2='58' y2='50' stroke='var(--accent)')
-              circle(cx='58' cy='18' r='2.5' fill='var(--accent)' stroke='none')
-              circle(cx='58' cy='50' r='5' stroke='var(--accent)')
-              line(x1='112' y1='18' x2='112' y2='34' stroke='currentColor' stroke-opacity='0.65')
-              circle(cx='112' cy='18' r='2.5' fill='currentColor' stroke='none')
-              circle(cx='112' cy='34' r='5' stroke='currentColor' stroke-opacity='0.65')
+            svg(viewBox='0 0 460 88' fill='none' stroke='currentColor' stroke-width='1.15' preserveAspectRatio='xMidYMid meet')
+              line(x1='14' y1='20' x2='446' y2='20' stroke-opacity='0.28')
+              line(x1='14' y1='44' x2='446' y2='44' stroke-opacity='0.28')
+              line(x1='14' y1='68' x2='446' y2='68' stroke-opacity='0.28')
+              text(x='20' y='14' fill='currentColor' fill-opacity='0.48' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') q₀
+              text(x='20' y='38' fill='currentColor' fill-opacity='0.48' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') q₁
+              text(x='20' y='62' fill='currentColor' fill-opacity='0.48' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') q₂
+              rect(x='58' y='9' width='22' height='22' rx='3' stroke='var(--accent)' fill='var(--accent-soft)')
+              text(x='69' y='23' text-anchor='middle' fill='var(--accent)' font-size='9' font-family='JetBrains Mono, monospace' stroke='none') H
+              rect(x='58' y='33' width='22' height='22' rx='3' stroke='currentColor' stroke-opacity='0.55' fill='var(--surface)')
+              text(x='69' y='47' text-anchor='middle' fill='currentColor' fill-opacity='0.8' font-size='8.5' font-family='JetBrains Mono, monospace' stroke='none') Ry
+              line(x1='124' y1='20' x2='124' y2='44' stroke='var(--accent)' stroke-width='1.3')
+              circle(cx='124' cy='20' r='3' fill='var(--accent)' stroke='none')
+              circle(cx='124' cy='44' r='6.5' stroke='var(--accent)')
+              line(x1='124' y1='37.5' x2='124' y2='50.5' stroke='var(--accent)')
+              rect(x='168' y='33' width='32' height='22' rx='3' stroke='var(--accent)' fill='var(--accent-soft)')
+              text(x='184' y='47' text-anchor='middle' fill='var(--accent)' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') U(θ)
+              rect(x='168' y='57' width='32' height='22' rx='3' stroke='var(--pole-neg-hex)' fill='var(--pole-neg-soft)')
+              text(x='184' y='71' text-anchor='middle' fill='var(--pole-neg-hex)' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') Rz
+              line(x1='246' y1='44' x2='246' y2='68' stroke='currentColor' stroke-opacity='0.7' stroke-width='1.2')
+              circle(cx='246' cy='44' r='3' fill='currentColor' stroke='none')
+              circle(cx='246' cy='68' r='6.5' stroke='currentColor' stroke-opacity='0.7')
+              line(x1='246' y1='61.5' x2='246' y2='74.5' stroke='currentColor' stroke-opacity='0.7')
+              line(x1='292' y1='20' x2='292' y2='68' stroke='var(--accent)' stroke-dasharray='2 2' stroke-opacity='0.7')
+              circle(cx='292' cy='20' r='3' fill='var(--accent)' stroke='none')
+              circle(cx='292' cy='68' r='6.5' stroke='var(--accent)')
+              rect(x='336' y='9' width='34' height='22' rx='3' stroke='var(--accent)' fill='var(--accent-soft)')
+              text(x='353' y='23' text-anchor='middle' fill='var(--accent)' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') ZNE
+              rect(x='396' y='9' width='26' height='22' rx='3' stroke='currentColor' stroke-opacity='0.5' fill='var(--surface)')
+              path(d='M402 25 A7 7 0 0 1 416 25' stroke='currentColor' stroke-opacity='0.8')
+              line(x1='409' y1='25' x2='414' y2='15' stroke='var(--accent)')
+              rect(x='396' y='33' width='26' height='22' rx='3' stroke='currentColor' stroke-opacity='0.5' fill='var(--surface)')
+              path(d='M402 49 A7 7 0 0 1 416 49' stroke='currentColor' stroke-opacity='0.8')
+              line(x1='409' y1='49' x2='414' y2='39' stroke='var(--accent)')
+              rect(x='396' y='57' width='26' height='22' rx='3' stroke='currentColor' stroke-opacity='0.5' fill='var(--surface)')
+              path(d='M402 73 A7 7 0 0 1 416 73' stroke='currentColor' stroke-opacity='0.8')
+              line(x1='409' y1='73' x2='414' y2='63' stroke='var(--pole-neg-hex)')
           else if direction.id === 'first-principles'
-            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
-              path(d='M24 34 L50 18 L76 34 L50 50 Z' stroke-opacity='0.35')
-              path(d='M76 34 L102 18 L128 34 L102 50 Z' stroke='var(--accent)' stroke-opacity='0.8')
-              path(d='M128 34 L154 18' stroke-opacity='0.3')
-              path(d='M128 34 L154 50' stroke-opacity='0.3')
-              path(d='M16 46 Q52 12 90 34 T164 20' stroke='var(--accent)' stroke-dasharray='3 3' stroke-opacity='0.75')
-              circle(cx='24' cy='34' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
-              circle(cx='50' cy='18' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
-              circle(cx='76' cy='34' r='3.5' fill='var(--accent)' stroke='none')
-              circle(cx='102' cy='18' r='3' fill='var(--accent)' stroke='none')
-              circle(cx='102' cy='50' r='3' fill='currentColor' fill-opacity='0.5' stroke='none')
-              circle(cx='128' cy='34' r='3.5' fill='var(--accent)' stroke='none')
-              circle(cx='50' cy='50' r='3' fill='currentColor' fill-opacity='0.45' stroke='none')
+            svg(viewBox='0 0 400 88' fill='none' stroke='currentColor' stroke-width='1.15' preserveAspectRatio='xMidYMid meet')
+              line(x1='20' y1='44' x2='380' y2='44' stroke='currentColor' stroke-opacity='0.22' stroke-dasharray='4 4')
+              line(x1='20' y1='14' x2='20' y2='74' stroke='currentColor' stroke-opacity='0.28')
+              line(x1='140' y1='14' x2='140' y2='74' stroke='currentColor' stroke-opacity='0.14' stroke-dasharray='2 3')
+              line(x1='260' y1='14' x2='260' y2='74' stroke='currentColor' stroke-opacity='0.14' stroke-dasharray='2 3')
+              path(d='M20 62 C80 18 140 20 200 44 C260 68 320 26 380 22' stroke='var(--accent)' stroke-width='1.65')
+              path(d='M20 26 C80 60 140 66 200 44 C260 22 320 56 380 60' stroke='var(--pole-neg-hex)' stroke-width='1.55' stroke-dasharray='4 3')
+              path(d='M20 74 C100 58 180 66 260 40 C310 24 345 18 380 16' stroke='currentColor' stroke-opacity='0.38')
+              circle(cx='200' cy='44' r='9' stroke='var(--accent)' stroke-opacity='0.5' stroke-dasharray='2 2' fill='var(--accent-soft)')
+              circle(cx='200' cy='44' r='2.5' fill='var(--accent)' stroke='none')
+              text(x='20' y='83' text-anchor='middle' fill='currentColor' fill-opacity='0.55' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') Γ
+              text(x='140' y='83' text-anchor='middle' fill='currentColor' fill-opacity='0.55' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') M
+              text(x='260' y='83' text-anchor='middle' fill='currentColor' fill-opacity='0.55' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') K
+              text(x='376' y='83' text-anchor='end' fill='currentColor' fill-opacity='0.55' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') E_F
           else if direction.id === 'micromagnetics'
-            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
-              circle(cx='90' cy='34' r='26' stroke-opacity='0.22' stroke-dasharray='2 4')
-              circle(cx='90' cy='34' r='16' stroke='var(--accent)' stroke-opacity='0.55')
-              circle(cx='90' cy='34' r='6' stroke='var(--pole-neg-hex)' fill='var(--pole-neg-soft)')
-              line(x1='44' y1='34' x2='58' y2='34' stroke-opacity='0.5')
-              line(x1='122' y1='34' x2='136' y2='34' stroke-opacity='0.5')
-              line(x1='90' y1='2' x2='90' y2='10' stroke-opacity='0.5')
-              line(x1='90' y1='58' x2='90' y2='66' stroke-opacity='0.5')
-              path(d='M68 20 Q90 6 112 20' stroke='var(--accent)' stroke-opacity='0.85')
-              path(d='M112 48 Q90 62 68 48' stroke='var(--accent)' stroke-opacity='0.85')
+            svg(viewBox='0 0 400 88' fill='none' stroke='currentColor' stroke-width='1.15' preserveAspectRatio='xMidYMid meet')
+              circle(cx='96' cy='44' r='31' stroke-opacity='0.22' stroke-dasharray='3 4')
+              circle(cx='96' cy='44' r='20' stroke='var(--accent)' stroke-opacity='0.65')
+              circle(cx='96' cy='44' r='9' stroke='var(--pole-neg-hex)' fill='var(--pole-neg-soft)')
+              circle(cx='96' cy='44' r='2.5' fill='var(--pole-neg-hex)' stroke='none')
+              path(d='M68 24 Q96 8 124 24' stroke='var(--accent)' stroke-opacity='0.85')
+              path(d='M124 64 Q96 80 68 64' stroke='var(--accent)' stroke-opacity='0.85')
+              line(x1='168' y1='44' x2='378' y2='44' stroke='currentColor' stroke-opacity='0.2' stroke-dasharray='3 3')
+              line(x1='168' y1='16' x2='168' y2='72' stroke='currentColor' stroke-opacity='0.25')
+              path(d='M168 18 C215 18 232 70 273 70 C314 70 331 18 378 18' stroke='var(--accent)' stroke-width='1.65')
+              path(d='M240 44 L306 44' stroke='var(--pole-neg-hex)' stroke-width='1.2' stroke-dasharray='2 2')
+              circle(cx='273' cy='70' r='3.5' fill='var(--pole-neg-hex)' stroke='none')
+              text(x='273' y='28' text-anchor='middle' fill='currentColor' fill-opacity='0.6' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') m_z(r)
+              text(x='374' y='56' text-anchor='end' fill='currentColor' fill-opacity='0.5' font-size='7.5' font-family='JetBrains Mono, monospace' stroke='none') θ_SH ≈ 35°
           else
-            svg(viewBox='0 0 180 68' fill='none' stroke='currentColor' stroke-width='1.1')
-              polygon(points='90,6 122,22 122,46 90,62 58,46 58,22' stroke-opacity='0.35')
-              polygon(points='90,14 114,26 114,42 90,54 66,42 66,26' stroke='var(--accent)' stroke-opacity='0.65' stroke-dasharray='3 2')
-              circle(cx='58' cy='22' r='4.5' fill='var(--accent-soft)' stroke='var(--accent)')
-              circle(cx='122' cy='22' r='4.5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
-              circle(cx='58' cy='46' r='4.5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
-              circle(cx='122' cy='46' r='4.5' fill='var(--accent-soft)' stroke='var(--accent)')
-              path(d='M20 48 Q42 46 58 22' stroke-opacity='0.3')
-              path(d='M122 46 Q138 22 160 20' stroke-opacity='0.3')
+            svg(viewBox='0 0 460 88' fill='none' stroke='currentColor' stroke-width='1.15' preserveAspectRatio='xMidYMid meet')
+              polygon(points='96,10 130,27 130,61 96,78 62,61 62,27' stroke-opacity='0.38')
+              polygon(points='96,22 119,33 119,55 96,66 73,55 73,33' stroke='var(--accent)' stroke-opacity='0.48' stroke-dasharray='2 3')
+              circle(cx='62' cy='27' r='5' fill='var(--accent-soft)' stroke='var(--accent)')
+              circle(cx='130' cy='27' r='5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
+              circle(cx='62' cy='61' r='5' fill='var(--pole-neg-soft)' stroke='var(--pole-neg-hex)')
+              circle(cx='130' cy='61' r='5' fill='var(--accent-soft)' stroke='var(--accent)')
+              text(x='96' y='47' text-anchor='middle' fill='currentColor' fill-opacity='0.75' font-size='9' font-family='JetBrains Mono, monospace' stroke='none') Ω(k)
+              line(x1='186' y1='70' x2='440' y2='70' stroke='currentColor' stroke-opacity='0.28')
+              line(x1='186' y1='14' x2='186' y2='70' stroke='currentColor' stroke-opacity='0.28')
+              path(d='M186 67 C236 66 264 62 284 22 C294 6 304 52 318 46 C332 40 338 24 348 32 C364 46 378 62 400 54 C416 48 426 56 440 62' stroke='var(--accent)' stroke-width='1.75')
+              path(d='M186 69 C236 68 264 65 284 44 C294 34 306 58 318 55 C332 52 338 44 348 48 C366 56 382 65 440 66' stroke='var(--pole-neg-hex)' stroke-width='1.2' stroke-dasharray='4 3')
+              circle(cx='290' cy='16' r='3' fill='var(--accent)' stroke='none')
+              circle(cx='345' cy='28' r='3' fill='var(--pole-neg-hex)' stroke='none')
+              text(x='290' y='11' text-anchor='middle' fill='var(--accent)' font-size='7.5' font-family='JetBrains Mono, monospace' stroke='none') A
+              text(x='345' y='21' text-anchor='middle' fill='var(--pole-neg-hex)' font-size='7.5' font-family='JetBrains Mono, monospace' stroke='none') B
+              text(x='436' y='24' text-anchor='end' fill='currentColor' fill-opacity='0.58' font-size='8' font-family='JetBrains Mono, monospace' stroke='none') |χ⁽²⁾(2ω)|
         .direction-body
           h3= en ? direction.title_en : direction.title_zh
           p= en ? direction.detail_en : direction.detail_zh
@@ -138,85 +182,127 @@ section.home-section.home-research(aria-labelledby='research-heading')
           .direction-tags
             each t in tags
               span.tag-chip= t
+
 section.home-section.home-about(aria-labelledby='about-heading')
   .about-spec-ledger(data-reveal)
     .spec-head
       span.spec-dot(aria-hidden='true')
-      span= en ? 'SCHOLAR DOSSIER' : '学者档案'
-      span.spec-count= en ? 'REF 02' : '档案 02'
+      span= en ? 'PROFILE' : '基本信息'
     dl.spec-list
       .spec-row
-        dt= en ? 'AFFIL' : '机构'
-        dd= en ? 'EIT Ningbo × USTC' : '宁波东方理工 · 中科大联培'
+        dt= en ? 'NAME' : '姓名'
+        dd= en ? 'Bowen Zhang (张博文)' : '张博文 · Bowen Zhang'
       .spec-row
-        dt= en ? 'ROLE' : '身份'
-        dd= en ? 'PhD Candidate, Physics' : '物理学博士研究生'
+        dt= en ? 'PROGRAM' : '培养院校'
+        dd= en ? 'EIT Ningbo × USTC' : '宁波东方理工 · 中国科大联培'
       .spec-row
-        dt= en ? 'LOC' : '坐标'
-        dd= en ? 'Ningbo / Hefei, CN' : '宁波 / 合肥'
+        dt= en ? 'ADVISOR' : '导师'
+        dd= en ? 'Prof. Tong Zhou' : '周通 教授'
       .spec-row
-        dt= en ? 'METHODS' : '方法'
-        dd= en ? 'DFT · LLB · Wannier · VQE' : 'DFT · LLB · Wannier · VQE'
+        dt= en ? 'CITY' : '所在地'
+        dd= en ? 'Ningbo / Hefei' : '宁波 / 合肥'
       .spec-row
-        dt= en ? 'STACK' : '工具'
-        dd Python · Julia · C++ · VASP · mumax3
+        dt= en ? 'METHODS' : '常用方法'
+        dd DFT+U · LLB · Wannier90 · VQE
       .spec-row
-        dt= en ? 'INDEX' : '收录'
-        dd= en ? `${totalPosts} Notes · ${totalPubs} Entries` : `${totalPosts} 篇笔记 · ${totalPubs} 条文献`
-  .about-copy(data-reveal style='--delay: 90ms')
+        dt= en ? 'TOOLS' : '计算环境'
+        dd VASP · mumax3 · Python · Julia
+  .about-copy(data-reveal style='--delay: 60ms')
     .section-index-line
       span.section-num 02
-      span.section-label= en ? 'POSITION & METHOD' : '所在与方法'
-    h2#about-heading= en ? 'A working monograph between Ningbo and Hefei.' : '一份往返宁波与合肥的研究手稿。'
-    p.about-desc= en ? 'I treat theoretical physics as an executable craft: every model assumption, numerical approximation, error bar, and figure belongs in a versioned, reproducible chain. This space gathers research logs, toolchains, and formal publications.' : '我将理论与计算物理视为一门可执行的工艺：每一条模型假设、数值近似、误差估计与图表输出，都应落在清晰、可追溯、可复现的链条之中。这里汇集科研日志、计算工具链与正式发表。'
+      span.section-label= en ? 'ABOUT' : '个人简介'
+    h2#about-heading= en ? 'Theory, numerical simulation, and reusable research scripts.' : '做第一性原理、磁性模型与数值模拟。'
+    p.about-desc= en ? 'I am a joint PhD student in Physics between Ningbo and Hefei. Most of my days go into calculating band structures of 2D magnets, running GPU skyrmion simulations, and writing post-processing scripts. I keep this site to archive working notes, benchmark setups, and open-source code.' : '目前在宁波与合肥两地攻读物理学博士学位。研究重点是二维磁性材料的电子结构、拓扑自旋织构动力学以及非线性光学响应。建这个小站主要是为了把平时算过的体系、写过的后处理脚本和排障笔记留个档，方便自己查阅，也供做相近课题的同学参考。'
+    .about-mini-stats
+      .mini-stat
+        span.mini-stat-val= String(totalPubs).padStart(2, '0')
+        span.mini-stat-lbl= en ? 'Papers & preprints' : '论文与预印本'
+      .mini-stat
+        span.mini-stat-val= String(totalPosts).padStart(2, '0')
+        span.mini-stat-lbl= en ? 'Research notes' : '科研与技术笔记'
+      .mini-stat
+        span.mini-stat-val 06
+        span.mini-stat-lbl= en ? 'Code repositories' : '开源代码仓库'
     .about-links
       a.text-link(href=url_for(en ? '/en/about/' : '/about/'))
-        = en ? 'More about Bowen' : '进一步了解'
+        = en ? 'More about me' : '更多介绍'
         span(aria-hidden='true') ↗
       a.text-link.text-link-muted(href=url_for(en ? '/en/cv/' : '/cv/'))
-        = en ? 'Curriculum Vitae' : '学术简历'
+        = en ? 'Curriculum Vitae' : '个人简历 (CV)'
         span(aria-hidden='true') ↗
+
+if featuredPubs.length
+  section.home-section.home-pubs(aria-labelledby='pubs-heading')
+    .section-heading(data-reveal)
+      .section-index-line
+        span.section-num 03
+        span.section-label= en ? 'PUBLICATIONS' : '代表作'
+      .section-heading-row
+        h2#pubs-heading= en ? 'Selected papers' : '近期论文与预印本'
+        a.text-link(href=url_for(en ? '/en/publications/' : '/publications/'))
+          = en ? 'Full list' : '全部论文'
+          span(aria-hidden='true') ↗
+    .featured-pub-grid
+      each pub, idx in featuredPubs
+        - var isPreprint = /arxiv/i.test(pub.venue || '')
+        - var pubHref = (pub.links && (pub.links.doi || pub.links.arxiv || pub.links.url)) || url_for(en ? '/en/publications/' : '/publications/')
+        - var authorStr = Array.isArray(pub.authors) ? pub.authors.join(', ') : ''
+        a.pub-highlight-card.bento-card(href=pubHref target='_blank' rel='noopener' data-reveal style=`--delay: ${idx * 45}ms`)
+          .pub-hl-top
+            span.pub-hl-year= pub.year || '2026'
+            span.pub-type-badge(class=isPreprint ? 'is-preprint' : 'is-journal')= isPreprint ? (en ? 'Preprint' : '预印本') : (en ? 'Journal' : '期刊论文')
+          h3.pub-hl-title= pub.title
+          if authorStr
+            p.pub-hl-authors= authorStr
+          .pub-hl-foot
+            span.pub-hl-venue= pub.venue
+            span.pub-hl-arrow(aria-hidden='true') ↗
+
 section.home-section.home-notes(aria-labelledby='notes-heading')
   .section-heading(data-reveal)
     .section-index-line
-      span.section-num 03
-      span.section-label= en ? 'FIELD NOTES' : '近期笔记'
+      span.section-num 04
+      span.section-label= en ? 'NOTES' : '学习与科研记录'
     .section-heading-row
-      h2#notes-heading= en ? 'Recent writing' : '最近写下的内容'
+      h2#notes-heading= en ? 'Recent notes' : '近期笔记'
       a.text-link(href=url_for(en ? '/en/archives/' : '/archives/'))
-        = en ? 'All notes' : '全部笔记'
+        = en ? 'All notes' : '查看全部'
         span(aria-hidden='true') ↗
   .notes-ledger
     each post, idx in posts
       - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
-      - var excerpt = post.excerpt ? strip_html(post.excerpt).replace(/\s+/g, ' ').trim().substring(0, 128) : (post.description || '')
-      a.note-row(href=url_for(post.path) data-reveal style=`--delay: ${idx * 45}ms`)
+      - var catZh = cat === 'Research Diary' ? '科研记录' : cat === 'Project Notes' ? '工具与工程' : cat
+      - var excerpt = post.description || (post.excerpt ? strip_html(post.excerpt).replace(/\s+/g, ' ').trim().substring(0, 120) : '')
+      a.note-row(href=url_for(post.path) data-reveal style=`--delay: ${idx * 35}ms`)
         span.note-idx= String(idx + 1).padStart(2, '0')
         time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
         .note-content
           .note-title-line
             span.note-title= post.title
+            if en
+              span.note-lang-pill ZH
             if cat
-              span.note-cat= cat
+              span.note-cat= en ? cat : catZh
           if excerpt
             p.note-excerpt= excerpt
         span.note-arrow(aria-hidden='true') ↗
+
 section.home-contact(aria-labelledby='contact-heading' data-reveal)
   .contact-colophon
     .contact-top
       .section-index-line
-        span.section-num 04
-        span.section-label= en ? 'CORRESPONDENCE' : '交流与联系'
+        span.section-num 05
+        span.section-label= en ? 'CONTACT' : '联系方式'
       h2#contact-heading
         if en
-          | Open to rigorous questions
+          | Questions, discussions,
           br
-          em &amp; new collaborations.
+          em or academic collaboration.
         else
-          | 关于物理，
+          | 欢迎学术讨论
           br
-          | 或一个新的合作想法。
-      p.contact-desc= en ? 'Always glad to discuss condensed matter models, reproducible workflows, or joint numerical projects.' : '欢迎交流凝聚态理论模型、可复现计算流程，以及任何有意思的科研问题。'
+          em 与邮件交流。
+      p.contact-desc= en ? 'Feel free to reach out by email regarding paper details, simulation scripts, or potential collaborations.' : '如果对论文细节、开源代码或者相关的凝聚态物理问题感兴趣，欢迎随时发邮件联系。'
     .contact-action-bar
       .contact-email-group
         a.contact-email(href=`mailto:${profile.email || 'bwphys@163.com'}`)= profile.email || 'bwphys@163.com'
@@ -230,8 +316,8 @@ section.home-contact(aria-labelledby='contact-heading' data-reveal)
           | GitHub
           span(aria-hidden='true') ↗
         a.pub-pill(href=url_for(en ? '/en/publications/' : '/publications/'))
-          = en ? 'Publications' : '论文'
+          = en ? 'Publications' : '论文列表'
           span(aria-hidden='true') ↗
         a.pub-pill(href=url_for(en ? '/en/cv/' : '/cv/'))
-          = en ? 'CV' : '简历'
+          = en ? 'CV' : '个人简历'
           span(aria-hidden='true') ↗

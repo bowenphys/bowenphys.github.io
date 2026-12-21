@@ -1,32 +1,37 @@
-name: Bowen
-role_zh: 凝聚态物理理论与计算
-role_en: Condensed matter theory & computation
-institution_zh: 宁波东方理工大学与中国科学技术大学联合培养
-institution_en: Joint PhD programme, Eastern Institute of Technology, Ningbo & University of Science and Technology of China
+name: Bowen Zhang
+name_zh: 张博文
+role_zh: 凝聚态理论与计算物理
+role_en: Condensed Matter Theory & Computation
+institution_zh: 宁波东方理工大学 · 中国科学技术大学联合培养博士生
+institution_en: Joint PhD Candidate, Eastern Institute of Technology, Ningbo & USTC
+location_zh: 宁波 / 合肥
+location_en: Ningbo / Hefei, CN
 email: bwphys@163.com
 github: https://github.com/bowenphys
+scholar: https://scholar.google.com/citations?user=BowenZhangCMT
+orcid: https://orcid.org/0009-0004-8217-3902
 directions:
   - id: quantum
     index: '01'
-    title_zh: 量子计算
-    title_en: Quantum computing
-    detail_zh: 变分算法、量子化学与可验证的数值流程。
-    detail_en: Variational algorithms, quantum chemistry, and verifiable numerical workflows.
+    title_zh: 量子计算与化学模拟
+    title_en: Quantum Computing
+    detail_zh: 用变分量子本征求解器（VQE）计算小分子基态能量，测试对称性约束与噪声缓解方案的实际效果。
+    detail_en: Variational quantum eigensolvers for molecular ground states, symmetry constraints, and noise mitigation benchmarks.
   - id: first-principles
     index: '02'
-    title_zh: 第一性原理
-    title_en: First principles
-    detail_zh: 磁性材料、电子结构与强关联问题的计算研究。
-    detail_en: Computational studies of magnetic materials, electronic structure, and correlation.
+    title_zh: 第一性原理与二维磁性
+    title_en: First-Principles Magnetism
+    detail_zh: 基于 DFT 与 DFT+U 计算范德华层状磁体的电子结构、磁各向异性、交换耦合及界面 DMI 参数。
+    detail_en: DFT and DFT+U studies of layered van der Waals magnets, magnetic anisotropy, exchange couplings, and interfacial DMI.
   - id: micromagnetics
     index: '03'
-    title_zh: 微磁学
+    title_zh: 微磁学与自旋动力学
     title_en: Micromagnetics
-    detail_zh: 自旋动力学、磁畴壁与 skyrmion 的多尺度模拟。
-    detail_en: Multiscale simulations of spin dynamics, domain walls, and skyrmions.
+    detail_zh: 利用 mumax3 与 LLB 方程模拟多层膜中磁斯格明子的电流驱动运动、霍尔偏转角与有限温度稳定性。
+    detail_en: GPU-accelerated mumax3 and LLB simulations of current-driven skyrmion motion, Hall deflection, and thermal stability.
   - id: wannier
     index: '04'
-    title_zh: Wannier 后处理
-    title_en: Wannier post-processing
-    detail_zh: Berry 曲率与非线性光学响应的可复现计算。
-    detail_en: Reproducible calculations of Berry curvature and nonlinear optical response.
+    title_zh: Wannier 紧束缚与非线性光学
+    title_en: Wannier & Nonlinear Optics
+    detail_zh: 从 Wannier90 最大局域化轨道构建紧束缚模型，计算二维材料的 Berry 曲率分布与二次谐波（SHG）谱。
+    detail_en: Wannier90 tight-binding post-processing for Berry curvature distributions and second-harmonic generation spectra in 2D materials.

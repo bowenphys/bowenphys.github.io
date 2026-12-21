@@ -1,8 +1,19 @@
-- class_name: 推荐博客
+- class_name: 学术与同行站点
   flink_style: flexcard
   link_list:
+    - name: Eastern Institute of Technology
+      link: https://www.eitech.edu.cn
+      descr: 宁波东方理工大学 — 物理与交叉科学研究院
+    - name: USTC Physics
+      link: https://physics.ustc.edu.cn
+      descr: 中国科学技术大学物理学院
+    - name: Wannier90 Documentation
+      link: https://wannier.org
+      descr: 最大局域化 Wannier 函数开源计算框架
+    - name: mumax3 GPU Micromagnetics
+      link: https://mumax.github.io
+      descr: GPU 加速的微磁学模拟标准引擎
     - name: Zeng的炼丹房
       link: https://csuer411.github.io
       avatar: https://avatars.githubusercontent.com/u/97239215?v=4
-      descr: 努力成为Kaggle Master
-      siteshot: https://csuer411.github.io/img/favicon.ico
+      descr: 机器学习竞赛与算法工程笔记

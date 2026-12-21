@@ -3,12 +3,14 @@ extends _layout.pug
 block content
   - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
   - var cleanPath = String(page.path || '').replace(/^en\//, '').replace(/index\.html$/, '')
-  - var eyebrowMap = { 'research/': en ? 'RESEARCH ARCHITECTURE' : '研究方向', 'projects/': en ? 'OPEN TOOLCHAINS' : '项目模块', 'publications/': en ? 'BIBLIOGRAPHY' : '学术发表', 'about/': en ? 'SCHOLAR DOSSIER' : '研究者档案', 'cv/': en ? 'CURRICULUM VITAE' : '学术履历', 'categories/': en ? 'TAXONOMY' : '分类索引', 'tags/': en ? 'KEYWORDS' : '标签索引', 'link/': en ? 'LINKS' : '友情链接' }
+  - var eyebrowMap = { 'research/': en ? 'RESEARCH' : '研究内容', 'projects/': en ? 'CODE & TOOLS' : '开源代码', 'publications/': en ? 'PUBLICATIONS' : '学术发表', 'about/': en ? 'ABOUT' : '个人简介', 'cv/': en ? 'CURRICULUM VITAE' : '个人简历', 'categories/': en ? 'CATEGORIES' : '文章分类', 'tags/': en ? 'TAGS' : '文章标签', 'link/': en ? 'LINKS' : '常用链接' }
+  - var numMap = { 'research/': '01', 'projects/': '02', 'publications/': '03', 'about/': '04', 'cv/': 'CV' }
   - var eyebrow = eyebrowMap[cleanPath] || (en ? 'PAGE' : '页面')
+  - var numLabel = numMap[cleanPath] || '·'
   article.content-page
     .content-header
       .section-index-line
-        span.section-num DOC
+        span.section-num= numLabel
         span.section-label= eyebrow
       h1= page.title
       if page.show_date && page.date

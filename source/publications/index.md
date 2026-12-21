@@ -4,8 +4,6 @@ date: 2026-02-08 22:32:00
 comments: false
 ---
 
-以下条目来自站点内的 BibTeX 占位示例，仅用于展示排版与链接结构，不代表已确认的论文成果。发布前请用已核验的条目替换 `data/publications.bib`。
+<p class="page-lead-note">收录已发表的期刊论文、arXiv 预印本及会议论文，可按类型筛选，或直接展开、复制对应的 BibTeX 引用条目。</p>
 
 {% publications lang:zh %}
-
-[English Version](/en/publications/)

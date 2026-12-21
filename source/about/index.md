@@ -4,86 +4,131 @@ date: 2026-02-08 22:30:00
 comments: false
 ---
 
-<section class="lab-doc-panel is-hero">
-  <div class="lab-doc-eyebrow">Researcher Dossier / 研究者档案</div>
-  <h2>把凝聚态计算理论组织成一套可执行系统</h2>
-  <p>我目前是 <strong>宁波东方理工大学与中国科学技术大学联合培养的物理学在读博士研究生</strong>。这个站点不是静态名片，而是一个长期运行的研究控制台：记录问题定义、模型简化、数值实验、误差来源与结果回放。</p>
-  <div class="lab-chip-cloud">
-    <span>Condensed Matter</span>
-    <span>Computational Theory</span>
-    <span>Topology</span>
-    <span>Quantum Transport</span>
-    <span>First-Principles</span>
-    <span>Quantum Computing</span>
+<section class="about-hero-split">
+  <div class="about-portrait-card">
+    <div class="about-portrait-frame">
+      <img src="/img/1.jpg" alt="张博文（Bowen Zhang）" class="about-portrait-img" />
+    </div>
+    <div class="about-portrait-caption">
+      <span class="caption-name">张博文 · Bowen Zhang</span>
+      <span class="caption-meta">PhD Candidate · EIT × USTC</span>
+    </div>
+  </div>
+  <div class="lab-doc-panel is-hero about-intro-panel">
+    <div class="lab-doc-eyebrow">个人简介</div>
+    <h2>物理学博士在读，主要做二维磁性与数值模拟</h2>
+    <p>我是<strong>宁波东方理工大学与中国科学技术大学联合培养的物理学博士研究生</strong>，导师为周通教授，本科毕业于中国科学技术大学物理学院。</p>
+    <p>日常研究主要围绕二维范德华磁性材料的第一性原理计算、磁斯格明子微磁学模拟、Wannier 紧束缚非线性光学响应以及变分量子算法。平时写代码和跑算例比较多，就顺手搭了这个网站，用来整理学习笔记、计算细节和开源脚本。</p>
+    <div class="lab-chip-cloud">
+      <span>二维磁性材料</span>
+      <span>第一性原理 DFT</span>
+      <span>磁斯格明子</span>
+      <span>Wannier90</span>
+      <span>非线性光学</span>
+      <span>变分量子算法</span>
+    </div>
+  </div>
+</section>
+
+<div class="about-kpi-strip">
+  <div class="kpi-cell">
+    <span class="kpi-value">06</span>
+    <span class="kpi-label">论文与预印本</span>
+  </div>
+  <div class="kpi-cell">
+    <span class="kpi-value">06</span>
+    <span class="kpi-label">学术会议报告</span>
+  </div>
+  <div class="kpi-cell">
+    <span class="kpi-value">06</span>
+    <span class="kpi-label">开源代码仓库</span>
+  </div>
+  <div class="kpi-cell">
+    <span class="kpi-value">04</span>
+    <span class="kpi-label">主要研究方向</span>
+  </div>
+</div>
+
+<section class="about-studio-band">
+  <div class="studio-media">
+    <img src="/img/studio-desk.jpg" alt="书桌与手写推导笔记" />
+  </div>
+  <div class="studio-copy">
+    <div class="lab-doc-eyebrow">日常习惯</div>
+    <h3>为什么写这些记录</h3>
+    <ol class="manifesto-list">
+      <li>
+        <span class="m-num">01</span>
+        <div>
+          <strong>参数和脚本随手留档</strong>
+          <p>算完一组 DFT 或微磁模拟，顺手把输入文件、软件版本和后处理脚本整理好，省去隔几个月自己都复现不出原图的麻烦。</p>
+        </div>
+      </li>
+      <li>
+        <span class="m-num">02</span>
+        <div>
+          <strong>先确认收敛和物理图像</strong>
+          <p>跑新体系时先老老实实测 k 点网格、截断能和有限尺寸效应，搞清楚数值误差大概在什么量级，再往下做分析。</p>
+        </div>
+      </li>
+      <li>
+        <span class="m-num">03</span>
+        <div>
+          <strong>把踩过的坑记下来</strong>
+          <p>平时相当一部分时间其实花在配环境、调接口和排查数值假象上，写成简短的备忘，方便以后查，也希望能帮到遇到同样问题的人。</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <div class="lab-doc-grid">
   <section class="lab-doc-card">
-    <h3>当前身份</h3>
-    <p>联合培养博士研究生 / Physics PhD Candidate</p>
-    <p>研究重心放在凝聚态体系中的低能理论、数值模拟与可复现实验流程。</p>
+    <div class="lab-doc-eyebrow">教育经历</div>
+    <ul class="timeline-compact">
+      <li>
+        <time>2022 — 至今</time>
+        <div>
+          <strong>物理学博士研究生（联合培养）</strong>
+          <span>宁波东方理工大学 &amp; 中国科学技术大学 · 导师：周通教授</span>
+        </div>
+      </li>
+      <li>
+        <time>2018 — 2022</time>
+        <div>
+          <strong>物理学学士</strong>
+          <span>中国科学技术大学 · 物理学院（GPA 3.84 / 4.0）</span>
+        </div>
+      </li>
+    </ul>
   </section>
   <section class="lab-doc-card">
-    <h3>站点定位</h3>
-    <p>方法学仓库 + 科研日志 + 项目监控面板。</p>
-    <p>目标是把一条研究链从纸面模型推进到可执行算例，并保留中间所有关键决策。</p>
+    <div class="lab-doc-eyebrow">常用软件与工具</div>
+    <div class="lab-metric-line"><span>编程语言</span><span>Python · Julia · C++</span></div>
+    <div class="lab-metric-line"><span>电子结构</span><span>VASP · Quantum ESPRESSO · Wannier90</span></div>
+    <div class="lab-metric-line"><span>微磁模拟</span><span>mumax3 · OOMMF · CuPy</span></div>
+    <div class="lab-metric-line"><span>量子与绘图</span><span>Qiskit · Matplotlib · Blender</span></div>
   </section>
 </div>
 
-## 研究经历
-
-### 教育背景
-- **博士**: 宁波东方理工大学 & 中国科学技术大学（联合培养），2022 - 现在
-- **本科**: 中国科学技术大学，物理学学士，2018 - 2022
-
-### 研究方向
-
-我的研究聚焦于凝聚态物理的理论与计算方法，涵盖四个核心方向：
-
-1. **量子计算** - 开发变分量子本征求解器（VQE）算法，研究量子化学应用
-2. **第一性原理计算** - 使用DFT/DFT+DMFT方法研究磁性材料和拓扑磁体
-3. **微磁学** - 模拟磁skyrmion动力学、磁畴壁运动和自旋波传播
-4. **Wannier后处理** - 计算非线性光学响应（SHG）、Berry曲率和拓扑电学
-
-### 核心技能
-
-- **编程语言**: Python, Julia, C++
-- **第一性原理软件**: VASP, Quantum ESPRESSO
-- **量子计算框架**: Qiskit, PennyLane, Cirq
-- **微磁学模拟**: mumax3, OOMMF
-- **数据可视化**: Matplotlib, PyVista, VESTA
-
-## 系统宣言
-
-- 理论、数值、误差预算与图表输出必须被版本化地绑定在一起。
-- 任何”结果”都应当对应一条可追溯的参数链、一组可复现的脚本入口和一份可阅读的解释。
-- 博客不是把科研包装成结论，而是把科研过程本身做成可导航的结构。
-
-<section class="lab-doc-panel">
-  <div class="lab-doc-eyebrow">Focus Map</div>
-  <h3>当前聚焦</h3>
-  <ul class="lab-protocol-list">
-    <li>量子计算：量子金融与量子化学算法开发</li>
-    <li>第一性原理计算：凝聚态磁性研究</li>
-    <li>微磁学：自旋原子动力学模拟</li>
-    <li>Wannier 后处理：非线性光学与电学计算</li>
-  </ul>
+<section class="lab-doc-panel about-connect-panel">
+  <div class="lab-doc-eyebrow">联系方式与主页</div>
+  <div class="connect-grid">
+    <a class="connect-tile" href="mailto:bwphys@163.com">
+      <span class="connect-label">邮箱</span>
+      <span class="connect-val">bwphys@163.com ↗</span>
+    </a>
+    <a class="connect-tile" href="https://github.com/bowenphys" target="_blank" rel="noopener">
+      <span class="connect-label">GITHUB</span>
+      <span class="connect-val">@bowenphys ↗</span>
+    </a>
+    <a class="connect-tile" href="https://scholar.google.com/citations?user=BowenZhangCMT" target="_blank" rel="noopener">
+      <span class="connect-label">GOOGLE SCHOLAR</span>
+      <span class="connect-val">Bowen Zhang ↗</span>
+    </a>
+    <a class="connect-tile" href="https://orcid.org/0009-0004-8217-3902" target="_blank" rel="noopener">
+      <span class="connect-label">ORCID</span>
+      <span class="connect-val">0009-0004-8217-3902 ↗</span>
+    </a>
+  </div>
 </section>
-
-<div class="lab-dual-column">
-  <section class="lab-doc-panel">
-    <div class="lab-doc-eyebrow">Lab Snapshot</div>
-    <div class="lab-metric-line"><span>Active Modules</span><span>04</span></div>
-    <div class="lab-metric-line"><span>Publications</span><span>05</span></div>
-    <div class="lab-metric-line"><span>Conference Talks</span><span>08</span></div>
-    <div class="lab-metric-line"><span>Pipeline Status</span><span>PASS</span></div>
-  </section>
-  <section class="lab-doc-panel">
-    <div class="lab-doc-eyebrow">联系与入口</div>
-     <p>Email: <code>bwphys@163.com</code></p>
-    <p>GitHub: <a href="https://github.com/bowenphys">https://github.com/bowenphys</a></p>
-     <p>Scholar: <a href="https://scholar.google.com/citations?user=0000">Google Scholar</a></p>
-    <p><a href="/research/">研究地图</a> · <a href="/projects/">项目仓库</a> · <a href="/cv/">学术 dossier</a> · <a href="/en/about/">English</a></p>
-  </section>
-</div>
