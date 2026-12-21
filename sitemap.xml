@@ -65,7 +65,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/lab-showcase.json</loc>
+    <loc>https://bowenphys.github.io/lab-world.json</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -74,7 +74,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/lab-world.json</loc>
+    <loc>https://bowenphys.github.io/lab-showcase.json</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -92,7 +92,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/categories/</loc>
+    <loc>https://bowenphys.github.io/comment/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -101,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/comment/</loc>
+    <loc>https://bowenphys.github.io/categories/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -137,7 +137,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/en/cv/</loc>
+    <loc>https://bowenphys.github.io/en/archives/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -146,7 +146,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/en/archives/</loc>
+    <loc>https://bowenphys.github.io/en/cv/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -182,15 +182,6 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/02/a9d6ee9d4942/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://bowenphys.github.io/posts/2026/02/d22b78ea1490/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -200,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/01/166fb31092d5/</loc>
+    <loc>https://bowenphys.github.io/posts/2026/02/a9d6ee9d4942/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -219,6 +210,15 @@
   
   <url>
     <loc>https://bowenphys.github.io/posts/2026/01/6e78f6cd7292/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/posts/2026/01/166fb31092d5/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -254,7 +254,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/02/352a3fd05692/</loc>
+    <loc>https://bowenphys.github.io/posts/2026/03/363f67552e46/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -272,7 +272,7 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/posts/2026/03/363f67552e46/</loc>
+    <loc>https://bowenphys.github.io/posts/2026/02/352a3fd05692/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -335,20 +335,6 @@
 
   
   <url>
-    <loc>https://bowenphys.github.io/tags/workflow/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/reproducibility/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://bowenphys.github.io/tags/topology/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -370,21 +356,14 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/quantum-computing/</loc>
+    <loc>https://bowenphys.github.io/tags/workflow/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/vqe/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://bowenphys.github.io/tags/quantum-chemistry/</loc>
+    <loc>https://bowenphys.github.io/tags/reproducibility/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -420,6 +399,27 @@
   
   <url>
     <loc>https://bowenphys.github.io/tags/topological-magnet/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/quantum-computing/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/vqe/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://bowenphys.github.io/tags/quantum-chemistry/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -496,21 +496,21 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/transport/</loc>
+    <loc>https://bowenphys.github.io/tags/Transport/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/kubo/</loc>
+    <loc>https://bowenphys.github.io/tags/Kubo/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/hpc/</loc>
+    <loc>https://bowenphys.github.io/tags/Benchmark/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -545,21 +545,21 @@
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Transport/</loc>
+    <loc>https://bowenphys.github.io/tags/transport/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Kubo/</loc>
+    <loc>https://bowenphys.github.io/tags/kubo/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://bowenphys.github.io/tags/Benchmark/</loc>
+    <loc>https://bowenphys.github.io/tags/hpc/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

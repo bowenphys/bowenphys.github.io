@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Bowen</rights>
   <subtitle>Research Notes and Scientific Journey</subtitle>
   <title>Bowen | Condensed Matter Theory</title>
-  <updated>2026-12-21T12:57:33.070Z</updated>
+  <updated>2026-12-21T14:45:59.395Z</updated>
   <entry>
     <author>
       <name>Bowen</name>
@@ -27,7 +27,7 @@
     <published>2026-03-05T03:40:00.000Z</published>
     <summary>把张量网络实验中的截断、收敛和有限尺寸误差汇总进门控面板。</summary>
     <title>项目纪要 008 | 张量网络门控器与误差面板</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -45,7 +45,7 @@
     <published>2026-03-04T13:10:00.000Z</published>
     <summary>对 Kubo 输运管线的缓存层、I/O 行为和求解器切换成本进行压测。</summary>
     <title>科研日志 007 | 输运算符缓存层压测</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -63,7 +63,7 @@
     <published>2026-03-02T01:30:00.000Z</published>
     <summary>记录相图控制塔首次完成高维参数回流、边界提取和误差摘要写入的过程。</summary>
     <title>科研日志 006 | 相图控制塔首轮数据回流</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -86,7 +86,7 @@
 <h2 id="最终效果先看"><a class="markdownIt-Anc]]>
     </summary>
     <title>项目纪要 005 | 斯格明子插件实战使用指南（海报风与白底风）</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -107,7 +107,7 @@
       <![CDATA[<p>本文记录一次“在 macOS 上让 Codex（就是现在这个）通过 MCP 连接 Blender”的最小正确配置与排障要点。本文以仓库 <a href="https://github.com/ahujasid/blender-mcp"><code>ahujasid/blen]]>
     </summary>
     <title>项目纪要 004 | Codex 连接 Blender MCP（macOS + uv）安装与排障</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -130,7 +130,7 @@
 <h3 id="二次谐]]>
     </summary>
     <title>科研日志 004 | Wannier后处理：MoS2单层二次谐波响应</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -151,7 +151,7 @@
 <h2 id="v03-关键更新"><a class="markdownIt-Anchor" href="#v03-关键更新"></a>]]>
     </summary>
     <title>项目纪要 003 | 量子输运计算平台 v0.3</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -173,7 +173,7 @@
 <p>将总误差近似写]]>
     </summary>
     <title>科研日志 002 | 张量网络基准测试与误差预算</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -194,7 +194,7 @@
 <h2 id="模型摘要"><a class="markdownIt-Anchor" href="#模型摘要"></a> 模型摘要</h]]>
     </summary>
     <title>科研日志 001 | 拓扑超导参数扫描引擎上线</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -217,7 +217,7 @@
 <l]]>
     </summary>
     <title>科研日志 000 | 站点初始化与记录规范</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -239,7 +239,7 @@
 <p>磁skyrmio]]>
     </summary>
     <title>科研日志 003 | 微磁学模拟：磁skyrmion的霍尔效应</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -261,7 +261,7 @@
 <p>Fe3GeTe2 (FGT)]]>
     </summary>
     <title>科研日志 002 | 第一性原理计算：Fe3GeTe2 电子结构与磁性</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
   <entry>
     <author>
@@ -282,6 +282,6 @@
 <h2 id="vqe-原理"><a class="markdownIt-Anchor" href="#v]]>
     </summary>
     <title>科研日志 001 | 量子变分算法初探：VQE 在小分子基态能量计算中的应用</title>
-    <updated>2026-12-21T12:57:33.070Z</updated>
+    <updated>2026-12-21T14:45:59.395Z</updated>
   </entry>
 </feed>
