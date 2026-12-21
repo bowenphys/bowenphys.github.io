@@ -10,6 +10,7 @@
     "year": 2026,
     "venue": "Computational Physics Communications",
     "type": "article-journal",
+    "bibtex": "@article{Zhang2026FiniteSizeAtlas,\n  title        = {Finite-Size Scaling Atlas for Topological Pairing Models},\n  author       = {Zhang, Bowen and Lee, Daniel and Wang, Eva},\n  year         = {2026},\n  journal      = {Computational Physics Communications},\n  volume       = {314},\n  pages        = {109281},\n  doi          = {10.1016/j.cpc.2026.109281},\n  url          = {https://doi.org/10.1016/j.cpc.2026.109281},\n  code         = {https://github.com/bowenphys/fss-atlas}\n}",
     "links": {
       "doi": "https://doi.org/10.1016/j.cpc.2026.109281",
       "url": "https://doi.org/10.1016/j.cpc.2026.109281",
@@ -28,6 +29,7 @@
     "year": 2026,
     "venue": "arXiv preprint",
     "type": "article-journal",
+    "bibtex": "@article{Zhang2026TopoSC,\n  title        = {Topological Superconductivity from Minimal Lattice Models: A Reproducible Study},\n  author       = {Zhang, Bowen and Doe, Alice and Smith, Bob},\n  year         = {2026},\n  journal      = {arXiv preprint},\n  eprint       = {2602.01234},\n  archivePrefix= {arXiv},\n  primaryClass = {cond-mat.mes-hall},\n  url          = {https://arxiv.org/abs/2602.01234},\n  note         = {code: https://github.com/bowenphys/topo-sc-minimal}\n}",
     "links": {
       "doi": "",
       "url": "https://arxiv.org/abs/2602.01234",
@@ -45,6 +47,7 @@
     "year": 2025,
     "venue": "arXiv preprint",
     "type": "article-journal",
+    "bibtex": "@article{Zhang2025GPUdmrg,\n  title        = {GPU-Accelerated DMRG Workflow with Explicit Error Tracking},\n  author       = {Zhang, Bowen and Noor, Farah},\n  year         = {2025},\n  journal      = {arXiv preprint},\n  eprint       = {2511.06789},\n  archivePrefix= {arXiv},\n  primaryClass = {cond-mat.str-el},\n  url          = {https://arxiv.org/abs/2511.06789},\n  note         = {code: https://github.com/bowenphys/gpu-dmrg-lab}\n}",
     "links": {
       "doi": "",
       "url": "https://arxiv.org/abs/2511.06789",
@@ -62,6 +65,7 @@
     "year": 2025,
     "venue": "Journal of Computational Condensed Matter",
     "type": "article-journal",
+    "bibtex": "@article{Zhang2025KuboTransport,\n  title        = {Kubo Transport in Tight-Binding Models: Benchmarks and Numerical Pitfalls},\n  author       = {Zhang, Bowen and Roe, Carol},\n  year         = {2025},\n  journal      = {Journal of Computational Condensed Matter},\n  volume       = {12},\n  number       = {3},\n  pages        = {123--145},\n  doi          = {10.1234/jccm.2025.0123},\n  url          = {https://doi.org/10.1234/jccm.2025.0123},\n  note         = {code: https://github.com/bowenphys/kubo-bench}\n}",
     "links": {
       "doi": "https://doi.org/10.1234/jccm.2025.0123",
       "url": "https://doi.org/10.1234/jccm.2025.0123",
@@ -78,6 +82,7 @@
     "year": 2024,
     "venue": "Proceedings of the Example Workshop on Scientific Computing",
     "type": "paper-conference",
+    "bibtex": "@inproceedings{Zhang2024TensorWorkflow,\n  title        = {A Practical Workflow for Tensor-Network Simulations with Reproducible Outputs},\n  author       = {Zhang, Bowen},\n  year         = {2024},\n  booktitle    = {Proceedings of the Example Workshop on Scientific Computing},\n  pages        = {1--10},\n  url          = {https://example.edu/workshop/2024/tensor-workflow},\n  note         = {slides: https://example.edu/slides/tensor-workflow-2024 ; code: https://github.com/bowenphys/tn-workflow}\n}",
     "links": {
       "doi": "",
       "url": "https://example.edu/workshop/2024/tensor-workflow",

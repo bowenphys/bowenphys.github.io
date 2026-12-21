@@ -1,0 +1,39 @@
+extends _layout.pug
+
+block content
+  - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
+  - var rawText = strip_html(page.content || '')
+  - var cjkCount = (rawText.match(/[\u4e00-\u9fff]/g) || []).length
+  - var latinCount = (rawText.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length
+  - var totalWords = cjkCount + latinCount
+  - var readMinutes = Math.max(1, Math.ceil(totalWords / 300))
+  - var tocHtml = toc(page.content || '', { list_number: false, max_depth: 3 })
+  - var hasToc = !!(tocHtml && tocHtml.trim().length > 0)
+  .post-shell(class=hasToc ? 'has-toc' : '')
+    article.content-page.post-page
+      .content-header
+        p.eyebrow= en ? 'FIELD NOTE' : '科研笔记'
+        h1= page.title
+        .post-meta
+          span.meta-item
+            time(datetime=date_xml(page.date))= date(page.date, 'YYYY.MM.DD')
+          if page.categories && page.categories.data && page.categories.data.length
+            span.meta-sep ·
+            span.meta-item.meta-cat= page.categories.data.map(function (category) { return category.name; }).join(' / ')
+          if totalWords > 0
+            span.meta-sep ·
+            span.meta-item= en ? `${totalWords} words` : `约 ${totalWords} 字`
+            span.meta-sep ·
+            span.meta-item= en ? `${readMinutes} min read` : `阅读约 ${readMinutes} 分钟`
+      .prose
+        != page.content
+      if page.tags && page.tags.data && page.tags.data.length
+        .tag-row
+          each tag in page.tags.data
+            a.tag(href=url_for(tag.path)) ##{tag.name}
+    if hasToc
+      aside.post-toc(aria-label=en ? 'Table of contents' : '本文目录')
+        .post-toc-inner
+          p.post-toc-title= en ? 'ON THIS PAGE' : '本文目录'
+          nav.post-toc-nav
+            != tocHtml

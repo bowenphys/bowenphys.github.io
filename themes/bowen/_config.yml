@@ -1,0 +1,28 @@
+display_mode: dark
+favicon: /favicon.ico
+math:
+  use: katex
+  per_page: true
+menu:
+  zh:
+    - label: 研究
+      path: /research/
+    - label: 项目
+      path: /projects/
+    - label: 笔记
+      path: /archives/
+    - label: 论文入口
+      path: /publications/
+    - label: 关于
+      path: /about/
+  en:
+    - label: Research
+      path: /en/research/
+    - label: Projects
+      path: /en/projects/
+    - label: Notes
+      path: /en/archives/
+    - label: Publications
+      path: /en/publications/
+    - label: About
+      path: /en/about/

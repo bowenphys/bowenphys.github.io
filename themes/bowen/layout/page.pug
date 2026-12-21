@@ -1,0 +1,27 @@
+extends _layout.pug
+
+block content
+  - var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
+  article.content-page
+    .content-header
+      p.eyebrow= en ? 'BOWEN / PAGE' : 'BOWEN / 页面'
+      h1= page.title
+      if page.date
+        .post-meta
+          span.meta-item
+            time(datetime=date_xml(page.date))= date(page.date, 'YYYY.MM.DD')
+    if page.type === 'categories'
+      .taxonomy-grid
+        each category in (site.categories.toArray ? site.categories.toArray() : site.categories)
+          a.taxonomy-item.bento-card(href=url_for(category.path))
+            span= category.name
+            small= category.posts ? category.posts.length : ''
+    else if page.type === 'tags'
+      .taxonomy-grid
+        each tag in (site.tags.toArray ? site.tags.toArray() : site.tags)
+          a.taxonomy-item.bento-card(href=url_for(tag.path))
+            span= `#${tag.name}`
+            small= tag.posts ? tag.posts.length : ''
+    else
+      .prose
+        != page.content

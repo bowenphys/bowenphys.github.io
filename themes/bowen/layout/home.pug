@@ -1,0 +1,121 @@
+- var profile = site.data.profile || {}
+- var directions = profile.directions || []
+- var postQuery = page.posts || site.posts.sort('date', -1)
+- var posts = postQuery.toArray ? postQuery.toArray().slice(0, 5) : postQuery
+- var en = page.lang === 'en' || (page.path && page.path.indexOf('en/') === 0)
+- var tagMap = { quantum: ['VQE', 'QAOA', 'Quantum Chemistry'], 'first-principles': ['DFT+DMFT', 'VASP', 'Topological Magnets'], micromagnetics: ['LLB Dynamics', 'Skyrmions', 'mumax3'], wannier: ['Wannier90', 'SHG', 'Berry Curvature'] }
+section.home-intro
+  .home-copy
+    p.eyebrow
+      span.status-dot(aria-hidden='true')
+      = en ? 'BOWEN · CONDENSED MATTER THEORY' : 'BOWEN · 凝聚态物理理论'
+    h1
+      span.home-name Bowen
+      span.home-statement
+        if en
+          | Understanding matter
+          br
+          | through models &amp; computation.
+        else
+          | 理解物质，
+          br
+          | 从微观出发。
+    p.lede= en ? profile.role_en : profile.role_zh
+    p.institution= en ? profile.institution_en : profile.institution_zh
+    .home-actions
+      a.button.button-primary(href=url_for(en ? '/en/research/' : '/research/'))
+        = en ? 'Explore research' : '进入研究方向'
+        span(aria-hidden='true') →
+      a.button.button-secondary(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'Recent notes' : '近期笔记'
+      a.text-link(href=url_for(en ? '/en/publications/' : '/publications/'))= en ? 'Publications ↗' : '论文列表 ↗'
+  .home-figure.hero-instrument(aria-label=en ? 'Interactive skyrmion and spin-wave vector field' : '交互式 Skyrmion 与自旋波矢量场示意图')
+    .instrument-bar
+      span.instrument-title FIG. 01 · SKYRMION / SPIN WAVE
+      span.instrument-badge= en ? 'INTERACTIVE' : '可交互'
+    .canvas-stage
+      canvas#skyrmion-canvas(aria-hidden='true')
+    .instrument-footer
+      p.figure-caption= en ? 'Move pointer to shift the topological core · respects reduced motion.' : '移动指针偏移拓扑核心 · 自动遵循减少动态效果设置。'
+      span.instrument-coords#field-coords (0.00, 0.00)
+section.home-section.home-research(aria-labelledby='research-heading')
+  .section-heading
+    p.eyebrow= en ? '01 / RESEARCH' : '01 / 研究方向'
+    .section-heading-row
+      h2#research-heading= en ? 'Four ways into the same question.' : '从四个方向，靠近同一个问题。'
+      a.text-link(href=url_for(en ? '/en/research/' : '/research/'))= en ? 'Research map ↗' : '查看研究地图 ↗'
+  .direction-grid
+    each direction in directions
+      - var tags = tagMap[direction.id] || []
+      a.direction-item.bento-card(href=url_for((en ? '/en/research/#sector-' : '/research/#sector-') + direction.id))
+        .direction-top
+          span.direction-index= direction.index
+          span.direction-arrow(aria-hidden='true') ↗
+        .direction-body
+          h3= en ? direction.title_en : direction.title_zh
+          p= en ? direction.detail_en : direction.detail_zh
+        if tags.length
+          .direction-tags
+            each t in tags
+              span.tag-chip= t
+section.home-section.home-about
+  .about-telemetry
+    .telemetry-head
+      span.telemetry-dot(aria-hidden='true')
+      span= en ? 'SCHOLAR PROFILE' : '学者档案'
+    dl.telemetry-list
+      .telemetry-row
+        dt LOC
+        dd= en ? 'Ningbo / Hefei, CN' : '宁波 / 合肥'
+      .telemetry-row
+        dt AFFIL
+        dd= en ? 'EIT · USTC Joint PhD' : '宁波东方理工 · 中科大联培'
+      .telemetry-row
+        dt FOCUS
+        dd= en ? 'Theory & Computation' : '凝聚态理论与计算'
+      .telemetry-row
+        dt STACK
+        dd Python · Julia · VASP · mumax3
+  .about-copy
+    p.eyebrow= en ? '02 / POSITION' : '02 / 所在之处'
+    h2= en ? 'A research notebook between Ningbo and Hefei.' : '一份往返宁波与合肥的研究笔记。'
+    p.about-desc= en ? 'I am a physics PhD candidate in a joint programme at Eastern Institute of Technology, Ningbo and the University of Science and Technology of China. This site collects models, numerical experiments, and reproducible research workflows.' : '我是一名物理学博士研究生，目前在宁波东方理工大学与中国科学技术大学联合培养。这里记录微观模型、数值实验与可复现的科研工作流。'
+    a.text-link(href=url_for(en ? '/en/about/' : '/about/'))= en ? 'More about Bowen ↗' : '进一步了解 ↗'
+section.home-section.home-notes(aria-labelledby='notes-heading')
+  .section-heading
+    p.eyebrow= en ? '03 / FIELD NOTES' : '03 / 近期笔记'
+    .section-heading-row
+      h2#notes-heading= en ? 'Recent writing' : '最近写下的内容'
+      a.text-link(href=url_for(en ? '/en/archives/' : '/archives/'))= en ? 'All notes ↗' : '全部笔记 ↗'
+  .notes-list
+    each post in posts
+      - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
+      a.note-row(href=url_for(post.path))
+        time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
+        .note-content
+          .note-title-line
+            span.note-title= post.title
+            if cat
+              span.note-cat= cat
+          if post.excerpt
+            p= strip_html(post.excerpt).replace(/\s+/g, ' ').trim().substring(0, 120)
+        span.note-arrow(aria-hidden='true') ↗
+section.home-contact
+  .contact-panel.bento-card
+    .contact-inner
+      p.eyebrow= en ? '04 / CONTACT' : '04 / 联系'
+      h2= en ? 'Let’s exchange ideas.' : '关于物理，或一个新的想法。'
+      p.contact-desc= en ? 'Always glad to discuss condensed matter models, numerical pipelines, or potential collaborations.' : '欢迎交流凝聚态模型、数值计算流程或潜在合作。'
+      .contact-email-row
+        a.contact-email(href=`mailto:${profile.email}`)= profile.email
+        button.button.button-secondary.copy-email-btn#copy-email-btn(type='button' data-email=profile.email data-label=en ? 'Copy email' : '复制邮箱' data-copied=en ? 'Copied!' : '已复制')
+          svg(width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+            rect(x='9' y='9' width='13' height='13' rx='2')
+            path(d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1')
+          span= en ? 'Copy email' : '复制邮箱'
+      .contact-links
+        a.pub-pill(href=profile.github target='_blank' rel='noopener')
+          | GitHub
+          span(aria-hidden='true') ↗
+        a.pub-pill(href=url_for(en ? '/en/cv/' : '/cv/'))
+          = en ? 'Curriculum Vitae' : '个人简历'
+          span(aria-hidden='true') ↗

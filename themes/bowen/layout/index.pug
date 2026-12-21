@@ -1,0 +1,29 @@
+extends _layout.pug
+
+block content
+  if page.current && page.current > 1
+    - var items = page.posts.toArray ? page.posts.toArray() : page.posts
+    - var en = page.lang === 'en'
+    article.content-page.archive-page
+      .content-header
+        p.eyebrow= en ? 'BOWEN / ARCHIVE' : 'BOWEN / 归档'
+        h1= en ? 'Field notes' : '科研笔记'
+      .archive-list
+        each post in items
+          - var cat = post.categories && post.categories.data && post.categories.data.length ? post.categories.data[0].name : ''
+          a.archive-row(href=url_for(post.path))
+            time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
+            .archive-main
+              span.archive-title= post.title
+              if cat
+                span.note-cat= cat
+            span.archive-arrow(aria-hidden='true') ↗
+      if page.total && page.total > 1
+        nav.archive-pagination(aria-label=en ? 'Archive pages' : '归档分页')
+          if page.prev_link
+            a.pub-pill(href=url_for(page.prev_link))= en ? '← Newer' : '← 更新'
+          span.pagination-status= `${page.current} / ${page.total}`
+          if page.next_link
+            a.pub-pill(href=url_for(page.next_link))= en ? 'Older →' : '更早 →'
+  else
+    include home.pug

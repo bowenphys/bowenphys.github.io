@@ -67,7 +67,28 @@ const parseArxivFromUrl = (url) => {
   return match ? cleanText(match[1]) : "";
 };
 
-const normalizeEntry = (entry, index) => {
+const extractRawBibEntry = (bibContent, id) => {
+  if (!bibContent || !id) return "";
+  const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`@[a-zA-Z]+\\s*\\{\\s*${escapedId}\\s*,`);
+  const match = pattern.exec(bibContent);
+  if (!match) return "";
+  let depth = 0;
+  let start = match.index;
+  for (let i = match.index; i < bibContent.length; i++) {
+    const ch = bibContent[i];
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) {
+        return bibContent.slice(start, i + 1).trim();
+      }
+    }
+  }
+  return "";
+};
+
+const normalizeEntry = (entry, index, bibContent) => {
   const id = cleanText(entry.id) || `entry-${index + 1}`;
   const title = cleanText(entry.title) || "Untitled";
   const authors = formatNames(entry.author || []);
@@ -82,6 +103,14 @@ const normalizeEntry = (entry, index) => {
   const code =
     cleanText(entry.code || entry.repository || entry.github || "") ||
     parseCodeLinkFromText(note);
+  let bibtex = extractRawBibEntry(bibContent, id);
+  if (!bibtex) {
+    try {
+      bibtex = new Cite([entry]).format("bibtex").trim();
+    } catch {
+      bibtex = "";
+    }
+  }
 
   return {
     id,
@@ -90,6 +119,7 @@ const normalizeEntry = (entry, index) => {
     year,
     venue,
     type: cleanText(entry.type || ""),
+    bibtex,
     links: {
       doi: doi ? `https://doi.org/${doi}` : "",
       url,
@@ -117,7 +147,7 @@ const main = async () => {
   }
 
   const publications = entries
-    .map(normalizeEntry)
+    .map((entry, index) => normalizeEntry(entry, index, bibContent))
     .sort((left, right) => {
       const yearA = left.year ?? 0;
       const yearB = right.year ?? 0;
